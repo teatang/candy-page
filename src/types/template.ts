@@ -32,6 +32,8 @@ export type TemplateIndustry =
   | 'travel'
   | 'automotive'
   | 'career'
+  | 'sports'
+  | 'legal'
 
 /**
  * 预览视口尺寸类型

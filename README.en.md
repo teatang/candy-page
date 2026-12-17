@@ -25,7 +25,7 @@
 ## 🚀 Key Features
 
 - **Animated Candy Hero**: Interactive mouse-tracking radial spotlight, drifting pastel/neon aura orbs, floating live component deck, and smooth `<TransitionGroup>` filtering.
-- **33 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (132 interactive pages total, including 3 dedicated Job-Seeking & Resume templates) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
+- **53 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (212 interactive pages total, covering SaaS, AI, E-Commerce, Career & Resumes, Aerospace, Legal, Sports, and more) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
 - **Structured AI Replication Prompts**: Each template includes its design philosophy, click-to-copy hex color palette, typography specs, motion notes, and bilingual full AI prompts.
 - **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category, industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
 - **Day/Night Mode + Bilingual i18n**: Both the main platform and all 10 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
@@ -33,7 +33,7 @@
 
 ---
 
-## 🎨 33 Curated Template Styles
+## 🎨 53 Curated Template Styles
 
 | # | Template | Design Style | Category | Industry |
 | :-: | :--- | :--- | :--- | :--- |
@@ -70,6 +70,26 @@
 | 31 | **Developer IDE Resume Card** (`resume-engineer`) | IDE Code Syntax CV | Portfolio | Career & Resume |
 | 32 | **Editorial Designer Resume** (`resume-designer`) | Editorial Designer CV | Portfolio | Career & Resume |
 | 33 | **Fresh Graduate Career Page** (`resume-graduate`) | Fresh Mint Graduate | Landing Page | Career & Resume |
+| 34 | **Astra Orbital Mission Control** (`space-aerospace`) | Aerospace Mission HUD | Dashboard | AI & Tech |
+| 35 | **Veritas & Partners Legal** (`law-firm-classic`) | Executive Legal Classic | Landing Page | Legal & Advisory |
+| 36 | **Pulse Iron Boxing Club** (`fitness-club`) | High-Energy Athletic | Landing Page | Sports & Fitness |
+| 37 | **Kapow! Indie Comics** (`comic-zine`) | Comic Halftone Pop | Creative Lab | Digital Media |
+| 38 | **Aegis Zero-Trust SOC** (`cyber-security-soc`) | Threat Radar Dark | Dashboard | Developer Tools |
+| 39 | **Atelier Sillage Parfumerie** (`perfume-atelier`) | French Parfumerie | E-Commerce | Fashion & Luxury |
+| 40 | **Paw & Heart Veterinary Spa** (`pet-clinic-care`) | Cozy Pet Care | Landing Page | Health & Wellness |
+| 41 | **Signal Weekly Newsletter** (`indie-newsletter`) | Substack Clean Reader | Editorial | Fintech |
+| 42 | **Silver Halide Photo Gallery** (`photography-monochrome`) | Monochrome Silver Gallery | Portfolio | Design & Art |
+| 43 | **Vault Zero-Knowledge Drive** (`cloud-storage-drive`) | Modern Cloud Drive | SaaS Platform | Developer Tools |
+| 44 | **Kunsthalle 26 Art Biennial** (`museum-exhibition`) | Museum Poster Typographic | Editorial | Design & Art |
+| 45 | **Sushi Kisaragi Edomae** (`sushi-omakase`) | Edomae Lacquer Minimal | E-Commerce | Food & Bakery |
+| 46 | **Lingo Spark AI Tutor** (`language-tutor-app`) | Duolingo Candy Cards | SaaS Platform | Education |
+| 47 | **Skyline Prestige Estates** (`real-estate-luxury`) | Prestige Real Estate | E-Commerce | Architecture |
+| 48 | **Modular Wave Web DAW** (`synth-daw-web`) | Eurorack Synth UI | Creative Lab | Digital Media |
+| 49 | **Metro Marathon 2026** (`marathon-event`) | Track & Field Kinetic | Landing Page | Sports & Fitness |
+| 50 | **AI Product Manager CV** (`resume-pm`) | Product Manager Playbook CV | Portfolio | Career & Resume |
+| 51 | **VoltGrid EV Charging Ops** (`ev-charging-map`) | EV Grid Telemetry | Dashboard | Automotive & EV |
+| 52 | **Starlight Glamping Camp** (`glamping-camp`) | Glamping Starry Night | E-Commerce | Travel & Resort |
+| 53 | **OpenForge OSS Collective** (`open-source-sponsor`) | Open Source Collective | SaaS Platform | Developer Tools |
 
 ---
 

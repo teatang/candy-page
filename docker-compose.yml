@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ghcr.io/teatang/candy-page:latest
+    image: ghcr.io/tbf1211/candy-page:latest
     container_name: candy-page
     restart: unless-stopped
     ports:

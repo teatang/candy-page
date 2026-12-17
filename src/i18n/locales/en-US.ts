@@ -18,7 +18,7 @@ export default {
     toggleLang: '切换为中文',
   },
   hero: {
-    badge: '33 Curated Multi-Page Templates · Day/Night & i18n Ready',
+    badge: '53 Curated Multi-Page Templates · Day/Night & i18n Ready',
     titleLine1: 'Pick your next web aesthetic',
     titleHighlight: 'like choosing artisan candy',
     subtitle:
@@ -70,6 +70,8 @@ export default {
       travel: 'Travel & Resort',
       automotive: 'Automotive & EV',
       career: 'Career & Resume',
+      sports: 'Sports & Fitness',
+      legal: 'Legal & Advisory',
     },
     pagination: {
       prev: 'Prev',
@@ -91,7 +93,7 @@ export default {
     steps: [
       {
         title: '1. Filter by Type & Industry',
-        desc: 'Browse 33 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
+        desc: 'Browse 53 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
       },
       {
         title: '2. Preview Live & Toggle Modes',

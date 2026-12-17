@@ -69,23 +69,23 @@ describe('Candy Page 核心页面与交互测试', () => {
       },
     })
 
-    expect(wrapper.text()).toContain('共找到 33 套模版')
-    expect(wrapper.text()).toContain('第 1 / 4 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('共找到 53 套模版')
+    expect(wrapper.text()).toContain('第 1 / 6 页 · 每页 9 套')
 
-    // 点击第 4 页展示最后 6 套模版（包含求职自我介绍模版）
-    await wrapper.find('[data-testid="page-btn-4"]').trigger('click')
-    expect(wrapper.text()).toContain('第 4 / 4 页 · 每页 9 套')
-    expect(wrapper.text()).toContain('极客全栈工程师求职名片')
+    // 点击第 6 页展示最后 8 套模版
+    await wrapper.find('[data-testid="page-btn-6"]').trigger('click')
+    expect(wrapper.text()).toContain('第 6 / 6 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('开源组织与赞助者中心')
 
     // 点击求职简历行业筛选
     await wrapper.find('[data-testid="industry-pill-career"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 3 套模版')
+    expect(wrapper.text()).toContain('共找到 4 套模版')
     expect(wrapper.text()).toContain('第 1 / 1 页 · 每页 9 套')
 
     // 重置后点击电商分类胶囊
     await wrapper.find('[data-testid="industry-pill-all"]').trigger('click')
     await wrapper.find('[data-testid="category-pill-ecommerce"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 6 套模版')
+    expect(wrapper.text()).toContain('共找到 10 套模版')
 
     // 搜索关键词进一步过滤
     const searchInput = wrapper.find('[data-testid="template-search"]')

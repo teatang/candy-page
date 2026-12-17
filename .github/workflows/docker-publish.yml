@@ -1,7 +1,7 @@
 name: Build and Publish Docker Image
 
 on:
-  # 推送到 main 分支、发布版本标签 v* 或手动触发时自动构建并推送镜像
+  # 推送发布版本标签 v* 或手动触发时自动构建并推送镜像
   push:
     tags:
       - 'v*'

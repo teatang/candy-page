@@ -12,12 +12,12 @@ describe('useTemplateStore', () => {
     setActivePinia(createPinia())
   })
 
-  it('包含正好 33 套不同风格的模版，且每套模版具备完整双语提示词与色板', () => {
+  it('包含正好 53 套不同风格的模版，且每套模版具备完整双语提示词与色板', () => {
     const store = useTemplateStore()
-    expect(store.templates).toHaveLength(33)
+    expect(store.templates).toHaveLength(53)
 
     const ids = new Set(store.templates.map((t) => t.id))
-    expect(ids.size).toBe(33)
+    expect(ids.size).toBe(53)
 
     for (const tpl of store.templates) {
       expect(tpl.name.zh.length).toBeGreaterThan(0)
@@ -30,7 +30,7 @@ describe('useTemplateStore', () => {
 
   it('支持按网页分类和适用行业组合筛选模版', () => {
     const store = useTemplateStore()
-    expect(store.filteredTemplates).toHaveLength(33)
+    expect(store.filteredTemplates).toHaveLength(53)
 
     // 按分类筛选电商类模版
     store.selectedCategory = 'ecommerce'
@@ -41,30 +41,39 @@ describe('useTemplateStore', () => {
       'vinyl-hifi',
       'matcha-tea',
       'boutique-hotel',
+      'perfume-atelier',
+      'sushi-omakase',
+      'real-estate-luxury',
+      'glamping-camp',
     ])
 
     // 再叠加行业筛选餐饮美食
     store.selectedIndustry = 'food'
-    expect(store.filteredTemplates.map((t) => t.id)).toEqual(['warm-artisan', 'matcha-tea'])
+    expect(store.filteredTemplates.map((t) => t.id)).toEqual([
+      'warm-artisan',
+      'matcha-tea',
+      'sushi-omakase',
+    ])
 
-    // 筛选求职简历行业应包含 3 套求职自我介绍模版
+    // 筛选求职简历行业应包含 4 套求职自我介绍模版
     store.resetFilters()
     store.selectedIndustry = 'career'
     expect(store.filteredTemplates.map((t) => t.id)).toEqual([
       'resume-engineer',
       'resume-designer',
       'resume-graduate',
+      'resume-pm',
     ])
 
     // 重置筛选条件
     store.resetFilters()
-    expect(store.filteredTemplates).toHaveLength(33)
+    expect(store.filteredTemplates).toHaveLength(53)
   })
 
   it('支持每页 9 个模版的分页计算与筛选自动回到第 1 页', async () => {
     const store = useTemplateStore()
     expect(store.pageSize).toBe(9)
-    expect(store.totalPages).toBe(4)
+    expect(store.totalPages).toBe(6)
     expect(store.currentPage).toBe(1)
     expect(store.paginatedTemplates).toHaveLength(9)
 
@@ -72,18 +81,18 @@ describe('useTemplateStore', () => {
     expect(store.currentPage).toBe(2)
     expect(store.paginatedTemplates).toHaveLength(9)
 
-    store.setPage(4)
-    expect(store.currentPage).toBe(4)
-    expect(store.paginatedTemplates).toHaveLength(6)
+    store.setPage(6)
+    expect(store.currentPage).toBe(6)
+    expect(store.paginatedTemplates).toHaveLength(8)
 
     store.prevPage()
-    expect(store.currentPage).toBe(3)
+    expect(store.currentPage).toBe(5)
 
     // 切换分类后应自动重置回第 1 页
     store.selectedCategory = 'ecommerce'
     await Promise.resolve()
     expect(store.currentPage).toBe(1)
-    expect(store.totalPages).toBe(1)
+    expect(store.totalPages).toBe(2)
   })
 
   it('支持中英文关键词搜索', () => {
@@ -120,7 +129,7 @@ describe('useTemplateStore', () => {
     expect(target?.name.en).toBe('Glassmorphism Bento Engine')
 
     const { prev, next } = store.getAdjacentTemplates('cyber-neon')
-    expect(prev?.id).toBe('resume-graduate')
+    expect(prev?.id).toBe('open-source-sponsor')
     expect(next?.id).toBe('swiss-bauhaus')
 
     expect(store.getTemplateById('non-existent')).toBeUndefined()

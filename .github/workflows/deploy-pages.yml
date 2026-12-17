@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 on:
-  # 推送到 main 分支或发布新版本标签时自动部署到 GitHub Pages
+  # 推送发布新版本标签时自动部署到 GitHub Pages
   push:
     tags:
       - 'v*'

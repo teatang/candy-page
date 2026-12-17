@@ -18,7 +18,7 @@ export default {
     toggleLang: 'Switch to English',
   },
   hero: {
-    badge: '33 套原创多页面模版 · 支持日夜模式 & 双语',
+    badge: '53 套原创多页面模版 · 支持日夜模式 & 双语',
     titleLine1: '像挑选糖果一样，',
     titleHighlight: '挑选你的下一套网页灵感',
     subtitle:
@@ -70,6 +70,8 @@ export default {
       travel: '旅行度假',
       automotive: '汽车出行',
       career: '求职简历',
+      sports: '体育运动',
+      legal: '法律合规',
     },
     pagination: {
       prev: '上一页',
@@ -91,7 +93,7 @@ export default {
     steps: [
       {
         title: '1. 筛选心仪风格与行业',
-        desc: '在 33 套差异化设计流派中，按产品类型与所在行业快速锁定最契合的视觉基调。',
+        desc: '在 53 套差异化设计流派中，按产品类型与所在行业快速锁定最契合的视觉基调。',
       },
       {
         title: '2. 实时交互与日夜预览',
