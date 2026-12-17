@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { TEMPLATES_CATALOG } from '@/data/templates'
 import type {
   PreviewViewport,
@@ -10,7 +10,7 @@ import type {
 
 /**
  * 模版管理全局状态仓库 (Pinia)
- * 管理 10 套网页模版的分类筛选、行业筛选、关键词检索、收藏夹以及预览视口状态
+ * 管理 33 套网页模版的分类筛选、行业筛选、关键词检索、每页 9 个的分页逻辑、收藏夹及预览视口状态
  */
 export const useTemplateStore = defineStore('templates', () => {
   const templates = shallowRef<WebTemplate[]>(TEMPLATES_CATALOG)
@@ -19,6 +19,10 @@ export const useTemplateStore = defineStore('templates', () => {
   const searchQuery = ref('')
   const onlyFavorites = ref(false)
   const previewViewport = ref<PreviewViewport>('desktop')
+
+  /** 每页固定展示 9 套模版 */
+  const pageSize = 9
+  const currentPage = ref(1)
 
   /** 从 localStorage 读取用户收藏的模版 ID 集合 */
   const loadFavorites = (): string[] => {
@@ -105,6 +109,54 @@ export const useTemplateStore = defineStore('templates', () => {
     })
   })
 
+  /** 总页数（至少为 1 页） */
+  const totalPages = computed(() => Math.max(1, Math.ceil(filteredTemplates.value.length / pageSize)))
+
+  /** 当前页应当展示的 9 套（或不足 9 套）模版切片 */
+  const paginatedTemplates = computed(() => {
+    const safePage = Math.min(Math.max(1, currentPage.value), totalPages.value)
+    const start = (safePage - 1) * pageSize
+    return filteredTemplates.value.slice(start, start + pageSize)
+  })
+
+  /** 筛选或搜索条件变化时自动回到第 1 页 */
+  watch([selectedCategory, selectedIndustry, searchQuery, onlyFavorites], () => {
+    currentPage.value = 1
+  })
+
+  /** 若总页数缩减导致当前页越界，自动修正至最后一页 */
+  watch(totalPages, (nextTotal) => {
+    if (currentPage.value > nextTotal) {
+      currentPage.value = nextTotal
+    }
+  })
+
+  /**
+   * 跳转到指定页码
+   */
+  const setPage = (page: number) => {
+    const clamped = Math.min(Math.max(1, page), totalPages.value)
+    currentPage.value = clamped
+  }
+
+  /**
+   * 上一页
+   */
+  const prevPage = () => {
+    if (currentPage.value > 1) {
+      currentPage.value -= 1
+    }
+  }
+
+  /**
+   * 下一页
+   */
+  const nextPage = () => {
+    if (currentPage.value < totalPages.value) {
+      currentPage.value += 1
+    }
+  }
+
   /**
    * 所有可用的网页分类列表（含 'all'）
    */
@@ -143,13 +195,14 @@ export const useTemplateStore = defineStore('templates', () => {
   }
 
   /**
-   * 重置所有筛选条件
+   * 重置所有筛选条件并回到第 1 页
    */
   const resetFilters = () => {
     selectedCategory.value = 'all'
     selectedIndustry.value = 'all'
     searchQuery.value = ''
     onlyFavorites.value = false
+    currentPage.value = 1
   }
 
   return {
@@ -160,11 +213,18 @@ export const useTemplateStore = defineStore('templates', () => {
     onlyFavorites,
     favoriteIds,
     previewViewport,
+    pageSize,
+    currentPage,
+    totalPages,
     filteredTemplates,
+    paginatedTemplates,
     availableCategories,
     availableIndustries,
     isFavorite,
     toggleFavorite,
+    setPage,
+    prevPage,
+    nextPage,
     getTemplateById,
     getAdjacentTemplates,
     resetFilters,

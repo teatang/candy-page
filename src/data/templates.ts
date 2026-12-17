@@ -10,12 +10,13 @@ import OrganicBotanicalTemplate from '@/templates/OrganicBotanicalTemplate.vue'
 import FintechTerminalTemplate from '@/templates/FintechTerminalTemplate.vue'
 import WarmArtisanTemplate from '@/templates/WarmArtisanTemplate.vue'
 import SpatialArchTemplate from '@/templates/SpatialArchTemplate.vue'
+import { EXTRA_TEMPLATES } from '@/data/extraTemplates'
 
 /**
  * 糖果网页 (Candy Page) 核心模版注册表
- * 包含 10 套不同设计流派、跨行业的网页模版及其完整双语 AI 复刻提示词
+ * 包含 30 套不同设计流派、跨行业的网页模版及其完整双语 AI 复刻提示词
  */
-export const TEMPLATES_CATALOG: WebTemplate[] = [
+const BASE_TEMPLATES: WebTemplate[] = [
   {
     id: 'cyber-neon',
     name: {
@@ -36,6 +37,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['霓虹光效', 'HUD面板', 'AI算力', '暗黑美学'],
       en: ['Neon Glow', 'HUD Panel', 'AI Compute', 'Dark Sci-Fi'],
     },
+    pages: [
+      { id: 'home', label: { zh: '矩阵首页', en: 'Matrix Home' } },
+      { id: 'nodes', label: { zh: '节点拓扑', en: 'GPU Nodes' } },
+      { id: 'pricing', label: { zh: '算力定价', en: 'Pricing' } },
+      { id: 'docs', label: { zh: 'API 文档', en: 'API Docs' } },
+    ],
     accentGradient: 'from-cyan-500 via-indigo-500 to-fuchsia-500',
     accentColor: '#22D3EE',
     recommendedTheme: 'dark',
@@ -86,6 +93,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['包豪斯', '不对称网格', '大字排版', '朱红撞色'],
       en: ['Bauhaus', 'Swiss Grid', 'Bold Type', 'Vermilion'],
     },
+    pages: [
+      { id: 'issue', label: { zh: '本期封面', en: 'Cover Issue' } },
+      { id: 'articles', label: { zh: '深度专访', en: 'Essays' } },
+      { id: 'archive', label: { zh: '过刊档案', en: 'Archive' } },
+      { id: 'about', label: { zh: '订阅编辑部', en: 'Subscribe' } },
+    ],
     accentGradient: 'from-rose-600 via-red-500 to-amber-500',
     accentColor: '#E63946',
     recommendedTheme: 'light',
@@ -134,6 +147,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['毛玻璃', 'Bento宫格', '开发者工具', '弥散光'],
       en: ['Glassmorphism', 'Bento Grid', 'DevTools', 'Mesh Aura'],
     },
+    pages: [
+      { id: 'overview', label: { zh: '产品概览', en: 'Overview' } },
+      { id: 'features', label: { zh: '边缘能力', en: 'Capabilities' } },
+      { id: 'pricing', label: { zh: '团队方案', en: 'Pricing' } },
+      { id: 'changelog', label: { zh: '更新日志', en: 'Changelog' } },
+    ],
     accentGradient: 'from-indigo-500 via-sky-500 to-teal-400',
     accentColor: '#6366F1',
     recommendedTheme: 'light',
@@ -182,6 +201,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['新粗野主义', '硬阴影', '波普撞色', '游戏创意'],
       en: ['Neo-Brutalism', 'Hard Shadow', 'Pop Colors', 'Indie Game'],
     },
+    pages: [
+      { id: 'studio', label: { zh: '工坊首页', en: 'Studio' } },
+      { id: 'games', label: { zh: '游戏图鉴', en: 'Games' } },
+      { id: 'devlog', label: { zh: '开发日志', en: 'Devlog' } },
+      { id: 'shop', label: { zh: '周边商店', en: 'Merch Shop' } },
+    ],
     accentGradient: 'from-lime-400 via-yellow-400 to-pink-500',
     accentColor: '#F472B6',
     recommendedTheme: 'light',
@@ -230,6 +255,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['静奢风', '衬线字体', '高定电商', '色卡切换'],
       en: ['Quiet Luxury', 'Serif Type', 'Fashion', 'Swatch Picker'],
     },
+    pages: [
+      { id: 'collection', label: { zh: '早秋画册', en: 'Lookbook' } },
+      { id: 'catalog', label: { zh: '成衣目录', en: 'Catalog' } },
+      { id: 'atelier', label: { zh: '工坊工艺', en: 'Atelier' } },
+      { id: 'boutiques', label: { zh: '预约鉴赏', en: 'Salon Visit' } },
+    ],
     accentGradient: 'from-stone-400 via-amber-700 to-stone-800',
     accentColor: '#A8896C',
     recommendedTheme: 'light',
@@ -278,6 +309,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['Y2K美学', '复古系统', '音游视觉', '全息渐变'],
       en: ['Y2K', 'Retro OS', 'Audio Player', 'Holographic'],
     },
+    pages: [
+      { id: 'desktop', label: { zh: '系统桌面', en: 'Desktop' } },
+      { id: 'mixtapes', label: { zh: '混音专辑', en: 'Mixtapes' } },
+      { id: 'gallery', label: { zh: '像素画廊', en: 'Pixel Art' } },
+      { id: 'guestbook', label: { zh: '留言板', en: 'Guestbook' } },
+    ],
     accentGradient: 'from-pink-500 via-purple-500 to-cyan-400',
     accentColor: '#EC4899',
     recommendedTheme: 'dark',
@@ -326,6 +363,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['自然治愈', '鼠尾草绿', '预约交互', '有机圆角'],
       en: ['Wellness', 'Sage Green', 'Booking UI', 'Soft Pill'],
     },
+    pages: [
+      { id: 'sanctuary', label: { zh: '空间首页', en: 'Sanctuary' } },
+      { id: 'rituals', label: { zh: '疗愈课程', en: 'Rituals' } },
+      { id: 'apothecary', label: { zh: '芳疗选品', en: 'Apothecary' } },
+      { id: 'journal', label: { zh: '呼吸引导', en: 'Breath Guide' } },
+    ],
     accentGradient: 'from-emerald-600 via-teal-500 to-lime-500',
     accentColor: '#5A7D64',
     recommendedTheme: 'light',
@@ -374,6 +417,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['金融看板', '等宽数字', '趋势柱图', '高信息密度'],
       en: ['Dashboard', 'Tabular Nums', 'Charts', 'Fintech'],
     },
+    pages: [
+      { id: 'overview', label: { zh: '资产总览', en: 'Portfolio' } },
+      { id: 'markets', label: { zh: '全球行情', en: 'Markets' } },
+      { id: 'analytics', label: { zh: '归因分析', en: 'Analytics' } },
+      { id: 'alerts', label: { zh: '风控预警', en: 'Risk Alerts' } },
+    ],
     accentGradient: 'from-emerald-500 via-teal-500 to-cyan-600',
     accentColor: '#10B981',
     recommendedTheme: 'dark',
@@ -422,6 +471,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['烘焙美食', '温暖奶油', '菜单点单', '手作温度'],
       en: ['Bakery', 'Warm Cream', 'Menu Tabs', 'Artisan'],
     },
+    pages: [
+      { id: 'home', label: { zh: '每日现烤', en: 'Daily Bake' } },
+      { id: 'menu', label: { zh: '完整菜单', en: 'Full Menu' } },
+      { id: 'story', label: { zh: '发酵工艺', en: 'Craft Story' } },
+      { id: 'visit', label: { zh: '门店预订', en: 'Pre-Order' } },
+    ],
     accentGradient: 'from-amber-500 via-orange-500 to-yellow-600',
     accentColor: '#B45309',
     recommendedTheme: 'light',
@@ -470,6 +525,12 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       zh: ['建筑设计', '空间感', '蓝图线框', '极简索引'],
       en: ['Architecture', 'Blueprint', 'Minimalist', 'Spatial'],
     },
+    pages: [
+      { id: 'works', label: { zh: '精选作品', en: 'Selected' } },
+      { id: 'archive', label: { zh: '项目档案', en: 'Index' } },
+      { id: 'research', label: { zh: '材料实验', en: 'Materials' } },
+      { id: 'contact', label: { zh: '委托咨询', en: 'Inquire' } },
+    ],
     accentGradient: 'from-zinc-500 via-stone-500 to-amber-500',
     accentColor: '#F59E0B',
     recommendedTheme: 'light',
@@ -498,4 +559,9 @@ export const TEMPLATES_CATALOG: WebTemplate[] = [
       },
     },
   },
+]
+
+export const TEMPLATES_CATALOG: WebTemplate[] = [
+  ...BASE_TEMPLATES,
+  ...EXTRA_TEMPLATES,
 ]

@@ -58,7 +58,7 @@ describe('Candy Page 核心页面与交互测试', () => {
     expect(wrapper.text()).toContain('Templates')
   })
 
-  it('HomeView 渲染全部 10 套模版，并响应分类筛选与搜索过滤', async () => {
+  it('HomeView 渲染每页 9 套模版分页，并响应分类筛选、行业筛选与搜索过滤', async () => {
     const router = createTestRouter()
     await router.push('/')
     await router.isReady()
@@ -69,11 +69,23 @@ describe('Candy Page 核心页面与交互测试', () => {
       },
     })
 
-    expect(wrapper.text()).toContain('共找到 10 套模版')
+    expect(wrapper.text()).toContain('共找到 33 套模版')
+    expect(wrapper.text()).toContain('第 1 / 4 页 · 每页 9 套')
 
-    // 点击电商分类胶囊
+    // 点击第 4 页展示最后 6 套模版（包含求职自我介绍模版）
+    await wrapper.find('[data-testid="page-btn-4"]').trigger('click')
+    expect(wrapper.text()).toContain('第 4 / 4 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('极客全栈工程师求职名片')
+
+    // 点击求职简历行业筛选
+    await wrapper.find('[data-testid="industry-pill-career"]').trigger('click')
+    expect(wrapper.text()).toContain('共找到 3 套模版')
+    expect(wrapper.text()).toContain('第 1 / 1 页 · 每页 9 套')
+
+    // 重置后点击电商分类胶囊
+    await wrapper.find('[data-testid="industry-pill-all"]').trigger('click')
     await wrapper.find('[data-testid="category-pill-ecommerce"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 2 套模版')
+    expect(wrapper.text()).toContain('共找到 6 套模版')
 
     // 搜索关键词进一步过滤
     const searchInput = wrapper.find('[data-testid="template-search"]')
@@ -109,6 +121,12 @@ describe('Candy Page 核心页面与交互测试', () => {
     expect(themeBtn.text()).toContain('日间')
     await themeBtn.trigger('click')
     expect(themeBtn.text()).toContain('夜间')
+
+    // 切换模版内部多页面（矩阵首页 -> 节点拓扑 -> API 文档）
+    await wrapper.find('[data-testid="subpage-tab-nodes"]').trigger('click')
+    expect(wrapper.text()).toContain('实时 GPU 集群拓扑监控')
+    await wrapper.find('[data-testid="subpage-tab-docs"]').trigger('click')
+    expect(wrapper.text()).toContain('/v1/neural/inference')
 
     // 切换预览视口尺寸（PC -> 平板 -> 手机）
     const frame = wrapper.find('[data-testid="preview-frame"]')

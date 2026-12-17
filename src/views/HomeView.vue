@@ -7,6 +7,8 @@ import {
   ArrowRight,
   Building2,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Heart,
   Layers,
@@ -94,6 +96,11 @@ const scrollToGallery = () => {
     document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' })
   }
 }
+
+const handlePageChange = (nextPage: number) => {
+  templateStore.setPage(nextPage)
+  scrollToGallery()
+}
 </script>
 
 <template>
@@ -170,7 +177,7 @@ const scrollToGallery = () => {
             <!-- 指标数据卡片条 -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
               <div class="rounded-2xl border border-border/70 bg-card/70 p-3.5 backdrop-blur-md">
-                <div class="text-2xl font-black text-primary">10+</div>
+                <div class="text-2xl font-black text-primary">{{ templateStore.templates.length }}+</div>
                 <div class="text-[11px] text-muted-foreground mt-0.5">{{ t('hero.stats.styles') }}</div>
               </div>
               <div class="rounded-2xl border border-border/70 bg-card/70 p-3.5 backdrop-blur-md">
@@ -370,15 +377,15 @@ const scrollToGallery = () => {
         </div>
       </div>
 
-      <!-- 模版网格列表（带过渡动画） -->
+      <!-- 模版网格列表（带过渡动画，每页最多展示 9 套模版） -->
       <TransitionGroup
-        v-if="templateStore.filteredTemplates.length > 0"
+        v-if="templateStore.paginatedTemplates.length > 0"
         name="template-list"
         tag="div"
         class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
       >
         <TemplateCard
-          v-for="tpl in templateStore.filteredTemplates"
+          v-for="tpl in templateStore.paginatedTemplates"
           :key="tpl.id"
           :template="tpl"
           @open-prompt="openPromptModal"
@@ -400,6 +407,65 @@ const scrollToGallery = () => {
         <Button variant="outline" @click="templateStore.resetFilters()">
           {{ t('filter.reset') }}
         </Button>
+      </div>
+
+      <!-- 分页导航栏（每页显示 9 个模版） -->
+      <div
+        v-if="templateStore.filteredTemplates.length > 0"
+        class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-border/50"
+        data-testid="gallery-pagination"
+      >
+        <div class="text-xs font-medium text-muted-foreground">
+          {{
+            t('filter.pagination.summary', {
+              page: templateStore.currentPage,
+              total: templateStore.totalPages,
+              size: templateStore.pageSize,
+            })
+          }}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <Button
+            variant="outline"
+            size="sm"
+            :disabled="templateStore.currentPage <= 1"
+            @click="handlePageChange(templateStore.currentPage - 1)"
+            class="rounded-xl gap-1"
+            data-testid="page-prev"
+          >
+            <ChevronLeft class="h-3.5 w-3.5" />
+            <span>{{ t('filter.pagination.prev') }}</span>
+          </Button>
+
+          <button
+            v-for="p in templateStore.totalPages"
+            :key="p"
+            type="button"
+            @click="handlePageChange(p)"
+            class="h-8 min-w-8 rounded-xl px-2.5 text-xs font-bold transition-all cursor-pointer"
+            :class="
+              templateStore.currentPage === p
+                ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/25'
+                : 'border border-border bg-background/70 text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+            "
+            :data-testid="`page-btn-${p}`"
+          >
+            {{ p }}
+          </button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            :disabled="templateStore.currentPage >= templateStore.totalPages"
+            @click="handlePageChange(templateStore.currentPage + 1)"
+            class="rounded-xl gap-1"
+            data-testid="page-next"
+          >
+            <span>{{ t('filter.pagination.next') }}</span>
+            <ChevronRight class="h-3.5 w-3.5" />
+          </Button>
+        </div>
       </div>
     </section>
 

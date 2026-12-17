@@ -25,15 +25,15 @@
 ## 🚀 Key Features
 
 - **Animated Candy Hero**: Interactive mouse-tracking radial spotlight, drifting pastel/neon aura orbs, floating live component deck, and smooth `<TransitionGroup>` filtering.
-- **10 Distinct Interactive Templates**: Every template is a live, interactive Vue component powered by Tailwind CSS v4 container queries (`@container`), delivering genuine responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)** both in the preview studio and on real devices.
+- **33 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (132 interactive pages total, including 3 dedicated Job-Seeking & Resume templates) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
 - **Structured AI Replication Prompts**: Each template includes its design philosophy, click-to-copy hex color palette, typography specs, motion notes, and bilingual full AI prompts.
-- **Multi-Dimensional Filtering & Favorites**: Filter by website category, target industry, or Chinese/English keywords, and bookmark favorites in `localStorage`.
+- **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category, industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
 - **Day/Night Mode + Bilingual i18n**: Both the main platform and all 10 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
 - **Modern Engineering Stack**: Built with Vue 3, TypeScript, Vue Router, Pinia, Tailwind CSS v4, shadcn-vue (`reka-ui`), and Vitest unit tests.
 
 ---
 
-## 🎨 10 Curated Template Styles
+## 🎨 33 Curated Template Styles
 
 | # | Template | Design Style | Category | Industry |
 | :-: | :--- | :--- | :--- | :--- |
@@ -47,6 +47,29 @@
 | 08 | **Quantum Ledger Terminal** (`fintech-terminal`) | Fintech Precision UI | Dashboard | Fintech |
 | 09 | **Flour & Butter Artisan Bakery** (`warm-artisan`) | Warm Craft & Cozy Retail | E-Commerce | Food & Bakery |
 | 10 | **KŌBŌ Spatial Architects** (`spatial-arch`) | Architectural Blueprint Minimal | Portfolio | Architecture |
+| 11 | **AuroraWrite AI Studio** (`aurora-ai`) | Aurora Mesh Glass | SaaS Platform | AI & Tech |
+| 12 | **Kinetic Tokyo Street Zine** (`tokyo-editorial`) | Tokyo Zine Pop | Editorial | Fashion & Luxury |
+| 13 | **Nordvik Nordic Living** (`nordic-furniture`) | Scandinavian Hygge | E-Commerce | Architecture |
+| 14 | **CodeQuest 8-Bit Academy** (`retro-pixel-edu`) | Retro Pixel RPG | Creative Lab | Education |
+| 15 | **Analogue Echo Vinyl & Hi-Fi** (`vinyl-hifi`) | Warm Analogue Hi-Fi | E-Commerce | Digital Media |
+| 16 | **Helix Bio Genomics Lab** (`biotech-lab`) | Clinical Bio-Tech | Landing Page | Health & Wellness |
+| 17 | **Volta Apex Electric Hypercar** (`solar-ev`) | Carbon Aero EV | Landing Page | Automotive & EV |
+| 18 | **Alpinist Mountain Expeditions** (`alpine-travel`) | Topo Outdoor Editorial | Editorial | Travel & Resort |
+| 19 | **Orbit Liquid DeFi Protocol** (`web3-defi`) | Liquid Metal DeFi | Dashboard | Fintech |
+| 20 | **Bubble Pop 3D Clay Studio** (`clay-3d-agency`) | Claymorphism 3D Pop | Portfolio | Design & Art |
+| 21 | **HyperDocs Developer Reader** (`dev-docs-minimal`) | Clean Docs Reader | SaaS Platform | Developer Tools |
+| 22 | **Uji Kyoto Matcha Teahouse** (`matcha-tea`) | Wabi-Sabi Zen | E-Commerce | Food & Bakery |
+| 23 | **Freq.FM Indie Podcast** (`podcast-wave`) | Sonic Waveform | Creative Lab | Digital Media |
+| 24 | **Apex Valkyrie Esports** (`esports-arena`) | Esports Tactical | Landing Page | Gaming & Pop |
+| 25 | **FlowSync Enterprise CRM** (`saas-crm-clean`) | Linear Crisp SaaS | Dashboard | Developer Tools |
+| 26 | **Noir Cinema Director Reel** (`film-director`) | Widescreen Cinema Noir | Portfolio | Design & Art |
+| 27 | **WonderLab Kids Science** (`kid-science-edu`) | Playful Color Blocks | Landing Page | Education |
+| 28 | **Aura Home Smart IoT OS** (`smart-home-iot`) | Ambient Smart Home | Dashboard | AI & Tech |
+| 29 | **Villa Solis Cliffside Resort** (`boutique-hotel`) | Mediterranean Sunlit | E-Commerce | Travel & Resort |
+| 30 | **Mono Specialty Coffee Roasters** (`craft-coffee-roast`) | Specialty Coffee Lab | Editorial | Food & Bakery |
+| 31 | **Developer IDE Resume Card** (`resume-engineer`) | IDE Code Syntax CV | Portfolio | Career & Resume |
+| 32 | **Editorial Designer Resume** (`resume-designer`) | Editorial Designer CV | Portfolio | Career & Resume |
+| 33 | **Fresh Graduate Career Page** (`resume-graduate`) | Fresh Mint Graduate | Landing Page | Career & Resume |
 
 ---
 

@@ -18,7 +18,7 @@ export default {
     toggleLang: 'Switch to English',
   },
   hero: {
-    badge: '10 套原创交互模版 · 支持日夜模式 & 双语',
+    badge: '33 套原创多页面模版 · 支持日夜模式 & 双语',
     titleLine1: '像挑选糖果一样，',
     titleHighlight: '挑选你的下一套网页灵感',
     subtitle:
@@ -66,6 +66,15 @@ export default {
       developer: '开发者工具',
       architecture: '建筑地产',
       entertainment: '数字娱乐',
+      education: '教育培训',
+      travel: '旅行度假',
+      automotive: '汽车出行',
+      career: '求职简历',
+    },
+    pagination: {
+      prev: '上一页',
+      next: '下一页',
+      summary: '第 {page} / {total} 页 · 每页 {size} 套',
     },
   },
   card: {
@@ -73,6 +82,7 @@ export default {
     viewPrompt: '复制提示词',
     favorite: '收藏模版',
     favorited: '已收藏',
+    pagesCount: '{count} 个网页',
     promptCopied: '已复制「{name}」的 AI 提示词！',
   },
   workflow: {
@@ -81,7 +91,7 @@ export default {
     steps: [
       {
         title: '1. 筛选心仪风格与行业',
-        desc: '在 10 套差异化设计流派中，按产品类型与所在行业快速锁定最契合的视觉基调。',
+        desc: '在 33 套差异化设计流派中，按产品类型与所在行业快速锁定最契合的视觉基调。',
       },
       {
         title: '2. 实时交互与日夜预览',

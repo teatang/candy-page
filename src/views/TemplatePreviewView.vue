@@ -43,6 +43,15 @@ const template = computed(() => templateStore.getTemplateById(props.id))
 const adjacent = computed(() => templateStore.getAdjacentTemplates(props.id))
 const langKey = computed(() => (appStore.isZh ? 'zh' : 'en'))
 
+// 当前模版内部激活的子页面 ID，切换模版时自动重置为首个子页面
+const activeSubPage = ref(template.value?.pages[0]?.id ?? '')
+watch(
+  () => props.id,
+  () => {
+    activeSubPage.value = template.value?.pages[0]?.id ?? ''
+  },
+)
+
 // 模版预览画布独立日夜模式，默认跟随全局主题，同时允许用户单独预览日夜效果
 const previewDark = ref(appStore.isDark)
 watch(
@@ -295,12 +304,31 @@ const handleCopyHex = async (hex: string) => {
                 <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-400" />
               </div>
               <div class="min-w-0 truncate rounded-full border border-border/60 bg-background/80 px-3 py-1 text-[11px] font-mono text-muted-foreground">
-                candy-page.dev/{{ template.id }}
+                candy-page.dev/{{ template.id }}/{{ activeSubPage }}
               </div>
               <span class="inline-flex items-center gap-1.5 shrink-0 text-[11px] font-mono font-medium text-emerald-500">
                 <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{{ viewportSizeLabel }}</span>
               </span>
+            </div>
+
+            <!-- 模版多页面快捷标签栏（与模版内部导航双向同步） -->
+            <div class="flex flex-wrap items-center gap-1.5 border-b border-border/60 bg-muted/35 px-3 sm:px-4 py-2">
+              <button
+                v-for="sub in template.pages"
+                :key="sub.id"
+                type="button"
+                @click="activeSubPage = sub.id"
+                class="rounded-lg px-2.5 py-1 text-xs font-medium transition-all cursor-pointer"
+                :class="
+                  activeSubPage === sub.id
+                    ? 'bg-primary text-primary-foreground shadow-xs'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                "
+                :data-testid="`subpage-tab-${sub.id}`"
+              >
+                {{ sub.label[langKey] }}
+              </button>
             </div>
 
             <!-- 真实交互模版挂载点 -->
@@ -309,6 +337,7 @@ const handleCopyHex = async (hex: string) => {
                 :is="template.component"
                 :dark="previewDark"
                 :locale="appStore.locale"
+                v-model:active-page="activeSubPage"
               />
             </div>
           </div>

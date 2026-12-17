@@ -28,6 +28,10 @@ export type TemplateIndustry =
   | 'developer'
   | 'architecture'
   | 'entertainment'
+  | 'education'
+  | 'travel'
+  | 'automotive'
+  | 'career'
 
 /**
  * 预览视口尺寸类型
@@ -60,6 +64,14 @@ export interface TemplatePromptSpec {
 }
 
 /**
+ * 模版内部子页面定义
+ */
+export interface TemplateSubPage {
+  id: string
+  label: BilingualText
+}
+
+/**
  * 单个网页模版的完整数据模型
  */
 export interface WebTemplate {
@@ -80,6 +92,8 @@ export interface WebTemplate {
     zh: string[]
     en: string[]
   }
+  /** 模版内置可浏览的多页面导航列表 */
+  pages: TemplateSubPage[]
   /** 卡片视觉渐变主色调 */
   accentGradient: string
   /** 主题代表色（用于徽章和光晕） */

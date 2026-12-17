@@ -18,7 +18,7 @@ export default {
     toggleLang: '切换为中文',
   },
   hero: {
-    badge: '10 Curated Interactive Templates · Day/Night & i18n Ready',
+    badge: '33 Curated Multi-Page Templates · Day/Night & i18n Ready',
     titleLine1: 'Pick your next web aesthetic',
     titleHighlight: 'like choosing artisan candy',
     subtitle:
@@ -66,6 +66,15 @@ export default {
       developer: 'Developer Tools',
       architecture: 'Architecture',
       entertainment: 'Digital Media',
+      education: 'Education',
+      travel: 'Travel & Resort',
+      automotive: 'Automotive & EV',
+      career: 'Career & Resume',
+    },
+    pagination: {
+      prev: 'Prev',
+      next: 'Next',
+      summary: 'Page {page} of {total} · {size} per page',
     },
   },
   card: {
@@ -73,6 +82,7 @@ export default {
     viewPrompt: 'Copy Prompt',
     favorite: 'Save Template',
     favorited: 'Saved',
+    pagesCount: '{count} Pages',
     promptCopied: 'Copied AI prompt for "{name}"!',
   },
   workflow: {
@@ -81,7 +91,7 @@ export default {
     steps: [
       {
         title: '1. Filter by Type & Industry',
-        desc: 'Browse 10 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
+        desc: 'Browse 33 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
       },
       {
         title: '2. Preview Live & Toggle Modes',
