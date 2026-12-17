@@ -1,0 +1,10 @@
+services:
+  candy-page:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/teatang/candy-page:latest
+    container_name: candy-page
+    restart: unless-stopped
+    ports:
+      - "${CANDY_PORT:-8080}:80"

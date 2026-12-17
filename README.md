@@ -111,6 +111,12 @@ pnpm release
 - **版本发布 (`release-it`)**：配置文件位于 [`.release-it.json`](./.release-it.json)。执行 `pnpm release` 会自动先运行 `pnpm test`、`pnpm typecheck` 与 `pnpm build`，随后自动更新版本号、生成 `v*` Git Tag 并创建 GitHub Release（需配置 `GITHUB_TOKEN`）。
 - **GitHub Actions 部署 Pages**：工作流位于 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。推送代码至 `main` 分支或推送 `v*` 版本标签后，Actions 会自动执行测试、通过 `actions/configure-pages` 自动识别自定义域名（`/`）或仓库子路径（`/candy-page/`）进行构建（含 `404.html` SPA 路由回退）并发布至 GitHub Pages。
   - **首次启用提示**：请确保在 GitHub 仓库的 `Settings -> Pages -> Build and deployment -> Source` 中选择 **GitHub Actions**。
+- **Docker 镜像构建与发布**：
+  - 根目录已提供多阶段构建 [`Dockerfile`](./Dockerfile)、[`nginx.conf`](./nginx.conf) 与 [`docker-compose.yml`](./docker-compose.yml)，支持本地一键启动（默认映射 `8080` 端口）：
+    ```bash
+    docker compose up -d --build
+    ```
+  - GitHub Actions 工作流 [`.github/workflows/docker-publish.yml`](./.github/workflows/docker-publish.yml) 会在通过单元测试与类型检查后，自动构建 `linux/amd64` 与 `linux/arm64` 双架构镜像并推送至 GitHub Container Registry（`ghcr.io/teatang/candy-page`）。
 
 ---
 
@@ -133,8 +139,11 @@ candy-page/
 │   ├── templates/           # 10 套独立可交互网页模版 Vue 组件
 │   ├── types/               # TypeScript 类型定义
 │   └── views/               # 首页画廊、实时预览工作台、联系定制页面
-├── .github/workflows/       # GitHub Actions (CI 检查 & GitHub Pages 自动部署)
+├── .github/workflows/       # GitHub Actions (CI 检查、Pages 部署 & Docker 镜像发布)
 ├── .release-it.json         # release-it 自动化版本发布配置
+├── Dockerfile               # 多阶段 Docker 构建文件 (Node 构建 + Nginx 托管)
+├── docker-compose.yml       # Docker Compose 一键编排启动配置
+├── nginx.conf               # Nginx SPA 路由回退与 Gzip 缓存配置
 ├── LICENSE                  # MIT 开源协议
 ├── README.md                # 中文说明文档（默认）
 └── README.en.md             # 英文说明文档
