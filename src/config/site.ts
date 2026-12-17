@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
     en: 'Candy Page',
   },
   /** 作者联系邮箱：如果需要更多定制模版可通过此邮箱联系 */
-  contactEmail: '534427931@qq.com',
+  contactEmail: 'tea.tang1211@gmail.com',
   /** 开源协议名称 */
   license: 'MIT',
   /** 版权年份 */

@@ -118,7 +118,7 @@ pnpm release
 
 Need more templates or custom web aesthetics? Feel free to contact me:
 
-- **Email**: `534427931@qq.com`
+- **Email**: `tea.tang1211@gmail.com`
 
 ---
 

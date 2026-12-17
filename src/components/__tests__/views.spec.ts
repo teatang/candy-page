@@ -169,7 +169,8 @@ describe('Candy Page 核心页面与交互测试', () => {
       },
     })
 
-    expect(wrapper.text()).toContain(SITE_CONFIG.contactEmail)
+    expect(SITE_CONFIG.contactEmail).toBe('tea.tang1211@gmail.com')
+    expect(wrapper.text()).toContain('tea.tang1211@gmail.com')
     expect(wrapper.find(`a[href^="mailto:${SITE_CONFIG.contactEmail}"]`).exists()).toBe(true)
   })
 })
