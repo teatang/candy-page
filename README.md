@@ -98,7 +98,19 @@ pnpm test
 
 # 4. TypeScript 类型检查与生产构建
 pnpm typecheck && pnpm build
+
+# 5. 使用 release-it 发布新版本（支持先执行试运行校验）
+pnpm release:dry
+pnpm release
 ```
+
+---
+
+## 🚢 版本发布与 GitHub Pages 自动部署
+
+- **版本发布 (`release-it`)**：配置文件位于 [`.release-it.json`](./.release-it.json)。执行 `pnpm release` 会自动先运行 `pnpm test`、`pnpm typecheck` 与 `pnpm build`，随后自动更新版本号、生成 `v*` Git Tag 并创建 GitHub Release（需配置 `GITHUB_TOKEN`）。
+- **GitHub Actions 部署 Pages**：工作流位于 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。推送代码至 `main` 分支或推送 `v*` 版本标签后，Actions 会自动执行测试、构建带 `/candy-page/` 子路径的静态产物（含 `404.html` SPA 路由回退）并发布至 GitHub Pages。
+  - **首次启用提示**：请确保在 GitHub 仓库的 `Settings -> Pages -> Build and deployment -> Source` 中选择 **GitHub Actions**。
 
 ---
 
@@ -121,6 +133,8 @@ candy-page/
 │   ├── templates/           # 10 套独立可交互网页模版 Vue 组件
 │   ├── types/               # TypeScript 类型定义
 │   └── views/               # 首页画廊、实时预览工作台、联系定制页面
+├── .github/workflows/       # GitHub Actions (CI 检查 & GitHub Pages 自动部署)
+├── .release-it.json         # release-it 自动化版本发布配置
 ├── LICENSE                  # MIT 开源协议
 ├── README.md                # 中文说明文档（默认）
 └── README.en.md             # 英文说明文档
