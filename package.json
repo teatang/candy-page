@@ -1,7 +1,7 @@
 {
   "name": "candy-page",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "糖果网页 (Candy Page) - 酷炫网页模版与AI复刻提示词集合平台",
   "type": "module",
   "license": "MIT",
