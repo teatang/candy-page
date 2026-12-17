@@ -435,7 +435,7 @@ const handleCopyHex = async (hex: string) => {
             </div>
 
             <pre
-              class="whitespace-pre-wrap rounded-2xl border border-border bg-muted/60 p-4 text-xs leading-relaxed font-mono text-foreground max-h-72 overflow-y-auto"
+              class="whitespace-pre-wrap rounded-2xl border border-border bg-muted/60 p-4 text-xs leading-relaxed text-foreground max-h-96 overflow-y-auto"
               data-testid="full-prompt-text"
             >{{ template.prompt.fullPrompt[promptLang] }}</pre>
 

@@ -12,6 +12,7 @@ import WarmArtisanTemplate from '@/templates/WarmArtisanTemplate.vue'
 import SpatialArchTemplate from '@/templates/SpatialArchTemplate.vue'
 import { EXTRA_TEMPLATES } from '@/data/extraTemplates'
 import { EXTRA_TEMPLATES_PART2 } from '@/data/extraTemplatesPart2'
+import { enrichTemplatesPrompts } from '@/data/promptBuilder'
 
 /**
  * 糖果网页 (Candy Page) 核心模版注册表
@@ -63,14 +64,14 @@ const BASE_TEMPLATES: WebTemplate[] = [
         en: 'Backdrop-blurred HUD cards with subtle cyan outer glow shadows, interactive region switcher, and live overclock toggle.',
       },
       fullPrompt: {
-        zh: `请为我设计一个「赛博朋克霓虹风格」的分布式 AI 算力平台 SaaS 网页（支持 Vue 3 + Tailwind CSS + 日夜模式切换）：
-1. 配色方案：夜间模式采用深空黑 (#060714) 背景，搭配电子青 (#22D3EE) 与霓虹品红 (#D946EF) 弥散光晕及细网格背景；日间模式切换为极浅冷灰底色搭配高对比青紫渐变。
-2. 布局结构：顶部导航含品牌标识与实时延迟状态绿灯；主体采用左右 7:5 分栏，左侧展示渐变大标题、副文案和带发光阴影的 CTA 按钮；右侧为毛玻璃 HUD 集群监控卡片。
-3. 交互细节：提供多区域节点（东京/法兰克福/硅谷）切换按钮，点击实时刷新 GPU 数量、负载率与吞吐量数据，并加入「超频模式」开关。`,
-        en: `Design a Cyberpunk Neon AI Cloud SaaS landing page using Vue 3 + Tailwind CSS with Day/Night mode support:
+        zh: `请为我设计一个「赛博朋克霓虹风格」的分布式 AI 算力平台 SaaS 网页：
+1. 配色方案：夜间模式采用深空黑 (#060714) 背景，搭配电子青 (#22D3EE) 与霓虹品红 (#D946EF) 弥散光晕及 36px 细网格背景；日间模式切换为极浅冷灰底色搭配高对比青紫渐变。
+2. 首页与 HUD：顶部导航含品牌标识、4 个子页面标签与实时延迟状态绿灯；主体 7:5 分栏，左侧展示渐变大标题、副文案和带发光阴影的 CTA 按钮；右侧为毛玻璃 HUD 集群监控卡片（支持东京/法兰克福/硅谷切换与超频开关），底部附全球骨干网生态伙伴条。
+3. 其余子页面：节点拓扑页（按区域过滤 6 张 GPU 显存与温度进度条卡片）、算力定价页（月付/年付切换 + GPU 卡数滑块估算器 + 3 档定价卡）、API 文档页（左侧端点选择 + 右侧 cURL 代码与 200 OK JSON 响应面板）。`,
+        en: `Design a Cyberpunk Neon AI Cloud SaaS multi-page website:
 1. Palette: Deep void background (#060714) with 36px coordinate gridlines, blurred cyan (#22D3EE) & magenta (#D946EF) radial glows; crisp icy slate palette for Day mode.
-2. Layout: Top header with pulsing latency status pill; 7:5 split hero with bold gradient typography on the left and a glassmorphic HUD telemetry card on the right.
-3. Interactivity: Interactive region tabs (Tokyo / Frankfurt / Silicon) dynamically updating GPU counts, load %, and token throughput, plus a Turbo Overclock toggle button.`,
+2. Home & HUD: Top header with pulsing latency status pill; 7:5 split hero with gradient typography on the left and a glassmorphic HUD telemetry card on the right (Tokyo/Frankfurt/Silicon region tabs + Turbo Overclock toggle), plus a global fiber backbone partner strip.
+3. Sub-Pages: GPU Nodes page (regional filter + 6 H200/B200 utilization & thermal progress cards), Pricing page (monthly/annual switch + GPU count slider + 3 tiers), and API Docs page (endpoint selector + cURL snippet & live JSON response box).`,
       },
     },
   },
@@ -562,8 +563,8 @@ const BASE_TEMPLATES: WebTemplate[] = [
   },
 ]
 
-export const TEMPLATES_CATALOG: WebTemplate[] = [
+export const TEMPLATES_CATALOG: WebTemplate[] = enrichTemplatesPrompts([
   ...BASE_TEMPLATES,
   ...EXTRA_TEMPLATES,
   ...EXTRA_TEMPLATES_PART2,
-]
+])

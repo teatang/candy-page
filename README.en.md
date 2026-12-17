@@ -26,7 +26,7 @@
 
 - **Animated Candy Hero**: Interactive mouse-tracking radial spotlight, drifting pastel/neon aura orbs, floating live component deck, and smooth `<TransitionGroup>` filtering.
 - **53 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (212 interactive pages total, covering SaaS, AI, E-Commerce, Career & Resumes, Aerospace, Legal, Sports, and more) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
-- **Structured AI Replication Prompts**: Each template includes its design philosophy, click-to-copy hex color palette, typography specs, motion notes, and bilingual full AI prompts.
+- **Engineering-Grade AI Replication Prompts**: Every template includes a 5-section structured prompt covering exact Hex tokens, typography rules, motion specs, 4-page navigation layout, and `@container` responsive + Day/Night + i18n requirements for accurate one-click replication.
 - **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category, industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
 - **Day/Night Mode + Bilingual i18n**: Both the main platform and all 10 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
 - **Modern Engineering Stack**: Built with Vue 3, TypeScript, Vue Router, Pinia, Tailwind CSS v4, shadcn-vue (`reka-ui`), and Vitest unit tests.

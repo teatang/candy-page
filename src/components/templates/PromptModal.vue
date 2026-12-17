@@ -78,6 +78,16 @@ const handleCopyHex = async (hex: string) => {
           <DialogDescription class="mt-1">
             {{ t('preview.promptPanelSubtitle') }}
           </DialogDescription>
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            <Badge
+              v-for="(sub, idx) in template.pages"
+              :key="sub.id"
+              variant="secondary"
+              class="text-[11px]"
+            >
+              0{{ idx + 1 }} · {{ sub.label[langKey] }}
+            </Badge>
+          </div>
         </div>
 
         <!-- 色板与设计理念 -->
@@ -135,7 +145,7 @@ const handleCopyHex = async (hex: string) => {
             </div>
           </div>
 
-          <pre class="whitespace-pre-wrap rounded-xl border border-border bg-muted/60 p-4 text-xs leading-relaxed font-mono text-foreground max-h-60 overflow-y-auto">{{ template.prompt.fullPrompt[promptLang] }}</pre>
+          <pre class="whitespace-pre-wrap rounded-xl border border-border bg-muted/60 p-4 text-xs leading-relaxed text-foreground max-h-80 overflow-y-auto">{{ template.prompt.fullPrompt[promptLang] }}</pre>
         </div>
 
         <!-- 底部操作按钮 -->

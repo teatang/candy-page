@@ -22,9 +22,23 @@ describe('useTemplateStore', () => {
     for (const tpl of store.templates) {
       expect(tpl.name.zh.length).toBeGreaterThan(0)
       expect(tpl.name.en.length).toBeGreaterThan(0)
-      expect(tpl.prompt.fullPrompt.zh.length).toBeGreaterThan(20)
-      expect(tpl.prompt.fullPrompt.en.length).toBeGreaterThan(20)
+      expect(tpl.prompt.fullPrompt.zh.length).toBeGreaterThan(350)
+      expect(tpl.prompt.fullPrompt.en.length).toBeGreaterThan(350)
+      expect(tpl.prompt.fullPrompt.zh).toContain('【一、定位与核心视觉系统】')
+      expect(tpl.prompt.fullPrompt.zh).toContain('@container')
+      expect(tpl.prompt.fullPrompt.en).toContain('[1. Visual Identity & Exact Color Tokens]')
+      expect(tpl.prompt.fullPrompt.en).toContain('@container')
       expect(tpl.prompt.colorPalette.length).toBeGreaterThanOrEqual(3)
+
+      // 确认提示词内包含该模版的色板令牌和全部 4 个子页面定义
+      for (const hex of tpl.prompt.colorPalette) {
+        expect(tpl.prompt.fullPrompt.zh).toContain(hex)
+        expect(tpl.prompt.fullPrompt.en).toContain(hex)
+      }
+      for (const sub of tpl.pages) {
+        expect(tpl.prompt.fullPrompt.zh).toContain(sub.label.zh)
+        expect(tpl.prompt.fullPrompt.en).toContain(sub.label.en)
+      }
     }
   })
 
