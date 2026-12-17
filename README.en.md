@@ -109,7 +109,7 @@ pnpm release
 ## 🚢 Releases & GitHub Pages Deployment
 
 - **Automated Versioning (`release-it`)**: Configured in [`.release-it.json`](./.release-it.json). Running `pnpm release` automatically executes `pnpm test`, `pnpm typecheck`, and `pnpm build` before bumping the version, creating a `v*` Git tag, and publishing a GitHub Release (requires `GITHUB_TOKEN`).
-- **GitHub Pages via Actions**: Configured in [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml). Pushing to `main` or pushing a `v*` tag automatically verifies tests, builds with `VITE_BASE_PATH=/candy-page/` (plus `404.html` SPA routing fallback), and deploys to GitHub Pages.
+- **GitHub Pages via Actions**: Configured in [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml). Pushing to `main` or pushing a `v*` tag automatically verifies tests, detects custom domains (`/`) vs. repo subpaths (`/candy-page/`) via `actions/configure-pages`, builds with `404.html` SPA routing fallback, and deploys to GitHub Pages.
   - **First-time setup**: In your GitHub repository go to `Settings -> Pages -> Build and deployment -> Source` and select **GitHub Actions**.
 
 ---

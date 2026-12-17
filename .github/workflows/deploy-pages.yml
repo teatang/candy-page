@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   # 推送到 main 分支或发布新版本标签时自动部署到 GitHub Pages
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   # 支持在 GitHub Actions 界面手动触发部署
@@ -25,6 +27,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
@@ -45,7 +51,8 @@ jobs:
 
       - name: Build production bundle for GitHub Pages
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          # 自动适配自定义域名（'/'）或默认仓库子路径（'/candy-page/'）
+          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
         run: pnpm build
 
       - name: Configure SPA fallback for Vue Router

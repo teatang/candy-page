@@ -109,7 +109,7 @@ pnpm release
 ## 🚢 版本发布与 GitHub Pages 自动部署
 
 - **版本发布 (`release-it`)**：配置文件位于 [`.release-it.json`](./.release-it.json)。执行 `pnpm release` 会自动先运行 `pnpm test`、`pnpm typecheck` 与 `pnpm build`，随后自动更新版本号、生成 `v*` Git Tag 并创建 GitHub Release（需配置 `GITHUB_TOKEN`）。
-- **GitHub Actions 部署 Pages**：工作流位于 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。推送代码至 `main` 分支或推送 `v*` 版本标签后，Actions 会自动执行测试、构建带 `/candy-page/` 子路径的静态产物（含 `404.html` SPA 路由回退）并发布至 GitHub Pages。
+- **GitHub Actions 部署 Pages**：工作流位于 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。推送代码至 `main` 分支或推送 `v*` 版本标签后，Actions 会自动执行测试、通过 `actions/configure-pages` 自动识别自定义域名（`/`）或仓库子路径（`/candy-page/`）进行构建（含 `404.html` SPA 路由回退）并发布至 GitHub Pages。
   - **首次启用提示**：请确保在 GitHub 仓库的 `Settings -> Pages -> Build and deployment -> Source` 中选择 **GitHub Actions**。
 
 ---
