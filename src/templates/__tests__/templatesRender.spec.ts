@@ -3,10 +3,10 @@ import { mount } from '@vue/test-utils'
 import { TEMPLATES_CATALOG } from '@/data/templates'
 
 /**
- * 80 套网页模版组件多页面 / 单页长卷与双模式/双语渲染测试
+ * 84 套网页模版组件多页面 / 单页长卷与双模式/双语渲染测试
  * 确保多页模版支持 4 个内部子页面切换、单页长卷模版仅有 1 个主路由纵向排列，并均支持日夜模式、中英文及 @container 响应式
  */
-describe('80 套网页模版组件渲染、日夜模式与双语适配', () => {
+describe('84 套网页模版组件渲染、日夜模式与双语适配', () => {
   it.each(TEMPLATES_CATALOG)('模版 $id 在日夜模式、中英文及路由页面下均正常渲染', (tpl) => {
     const isOnePage = tpl.category === 'one-page'
     expect(tpl.pages).toHaveLength(isOnePage ? 1 : 4)

@@ -152,6 +152,12 @@ const TEMPLATE_MOTION_MAP: Record<string, TemplateMotionProfile> = {
   'onepage-design-system': 'terminal',
   'onepage-fullstack-scroll': 'terminal',
   'onepage-nonprofit-ocean': 'aura',
+
+  // 单页长卷极客全栈求职扩展（第 81–84 套）
+  'onepage-cli-manpage': 'terminal',
+  'onepage-vscode-scroll': 'terminal',
+  'onepage-htop-telemetry': 'cyber',
+  'onepage-tmux-devtools': 'terminal',
 }
 
 /**

@@ -25,16 +25,16 @@
 ## 🚀 Key Features
 
 - **Animated Candy Hero**: Interactive mouse-tracking radial spotlight, drifting pastel/neon aura orbs, floating live component deck, and smooth `<TransitionGroup>` filtering.
-- **80 Curated Multi-Style Interactive Templates**: Includes **60 multi-page templates** (4 browsable sub-pages each) and **20 "One-Page Scroll (`one-page`)" templates** (each strictly a single route flowing vertically top-to-bottom—260 total interactive pages) powered by Tailwind CSS v4 container queries (`@container`) across **PC Desktop, Tablet (768px), and Mobile (390px)**.
-- **6 Style-Matched Motion Systems**: All 80 templates are paired with tailored GPU-accelerated entrance and micro-interaction choreography (`cyber`, `swiss`, `aura`, `luxury`, `terminal`, and `groove`), complete with a live motion toggle in the preview toolbar and `prefers-reduced-motion` accessibility support.
+- **84 Curated Multi-Style Interactive Templates**: Includes **60 multi-page templates** (4 browsable sub-pages each) and **24 "One-Page Scroll (`one-page`)" templates** (each strictly a single route flowing vertically top-to-bottom—264 total interactive pages) powered by Tailwind CSS v4 container queries (`@container`) across **PC Desktop, Tablet (768px), and Mobile (390px)**.
+- **6 Style-Matched Motion Systems**: All 84 templates are paired with tailored GPU-accelerated entrance choreography, continuous ambient effects, scroll reveal, and a live toggle/replay control in the preview toolbar (`prefers-reduced-motion` compliant).
 - **Engineering-Grade AI Replication Prompts**: Every template includes a 5-section structured prompt covering exact Hex tokens, typography rules, motion specs, multi-page or single-route vertical cadence, and `@container` responsive + Day/Night + i18n requirements for accurate one-click replication.
 - **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category (including One-Page Scroll), industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
-- **Day/Night Mode + Bilingual i18n**: Both the main platform and all 80 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
+- **Day/Night Mode + Bilingual i18n**: Both the main platform and all 84 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
 - **Modern Engineering Stack**: Built with Vue 3, TypeScript, Vue Router, Pinia, Tailwind CSS v4, shadcn-vue (`reka-ui`), and Vitest unit tests.
 
 ---
 
-## 🎨 80 Curated Template Styles
+## 🎨 84 Curated Template Styles
 
 | # | Template | Design Style | Category | Industry |
 | :-: | :--- | :--- | :--- | :--- |
@@ -118,6 +118,10 @@
 | 78 | **PrismUI Zero-Runtime Release** (`onepage-design-system`) | One-Page Design Tokens | One-Page Scroll | Developer Tools |
 | 79 | **HaoChen Full-Stack One-Pager CV** (`onepage-fullstack-scroll`) | One-Page Engineer CV Scroll | One-Page Scroll | Career & Resume |
 | 80 | **CoralArk Marine Restoration** (`onepage-nonprofit-ocean`) | One-Page Ocean Impact | One-Page Scroll | Architecture |
+| 81 | **Unix Manpage Full-Stack CV** (`onepage-cli-manpage`) | One-Page POSIX Manpage | One-Page Scroll | Career & Resume |
+| 82 | **VS Code Outline Full-Stack CV** (`onepage-vscode-scroll`) | One-Page IDE Buffer CV | One-Page Scroll | Career & Resume |
+| 83 | **Htop Process Monitor Full-Stack CV** (`onepage-htop-telemetry`) | One-Page Htop Monitor CV | One-Page Scroll | Career & Resume |
+| 84 | **Tmux Multi-Pane Full-Stack CV** (`onepage-tmux-devtools`) | One-Page Tmux Session CV | One-Page Scroll | Career & Resume |
 
 ---
 

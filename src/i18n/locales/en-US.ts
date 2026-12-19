@@ -18,7 +18,7 @@ export default {
     toggleLang: '切换为中文',
   },
   hero: {
-    badge: '80 Curated Stylistic Templates · Day/Night & i18n Ready',
+    badge: '84 Curated Stylistic Templates · Day/Night & i18n Ready',
     titleLine1: 'Pick your next web aesthetic',
     titleHighlight: 'like choosing artisan candy',
     subtitle:
@@ -95,7 +95,7 @@ export default {
     steps: [
       {
         title: '1. Filter by Type & Industry',
-        desc: 'Browse 80 distinct aesthetic systems (both multi-page and single-route scroll) tailored to real-world domains.',
+        desc: 'Browse 84 distinct aesthetic systems (both multi-page and single-route scroll) tailored to real-world domains.',
       },
       {
         title: '2. Preview Live & Toggle Modes',

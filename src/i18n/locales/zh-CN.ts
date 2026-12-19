@@ -18,7 +18,7 @@ export default {
     toggleLang: 'Switch to English',
   },
   hero: {
-    badge: '80 套原创多样式模版 · 支持日夜模式 & 双语',
+    badge: '84 套原创多样式模版 · 支持日夜模式 & 双语',
     titleLine1: '像挑选糖果一样，',
     titleHighlight: '挑选你的下一套网页灵感',
     subtitle:
@@ -95,7 +95,7 @@ export default {
     steps: [
       {
         title: '1. 筛选心仪风格与行业',
-        desc: '在 80 套差异化设计流派（含单页长卷与多页应用）中，按产品类型与所在行业快速锁定视觉基调。',
+        desc: '在 84 套差异化设计流派（含单页长卷与多页应用）中，按产品类型与所在行业快速锁定视觉基调。',
       },
       {
         title: '2. 实时交互与日夜预览',

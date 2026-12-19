@@ -20,12 +20,16 @@ import OnePageEvScooterTemplate from '@/templates/OnePageEvScooterTemplate.vue'
 import OnePageDesignSystemTemplate from '@/templates/OnePageDesignSystemTemplate.vue'
 import OnePageFullstackScrollTemplate from '@/templates/OnePageFullstackScrollTemplate.vue'
 import OnePageNonprofitOceanTemplate from '@/templates/OnePageNonprofitOceanTemplate.vue'
+import OnePageCliManpageTemplate from '@/templates/OnePageCliManpageTemplate.vue'
+import OnePageVsCodeScrollTemplate from '@/templates/OnePageVsCodeScrollTemplate.vue'
+import OnePageHtopTelemetryTemplate from '@/templates/OnePageHtopTelemetryTemplate.vue'
+import OnePageTmuxDevtoolsTemplate from '@/templates/OnePageTmuxDevtoolsTemplate.vue'
 
 /** 单页长卷模版唯一路由定义 */
 const SINGLE_ROUTE_PAGE = [{ id: 'main', label: { zh: '单页全览', en: 'Full Scroll' } }]
 
 /**
- * 糖果网页扩展模版库第三辑：单页长卷分类（第 61 套至第 80 套）
+ * 糖果网页扩展模版库第三辑：单页长卷分类（第 61 套至第 84 套）
  * 该分类下所有模版均只有一个路由页面，全部展示板块从上而下依次纵向排列
  */
 export const ONE_PAGE_TEMPLATES: WebTemplate[] = [
@@ -447,6 +451,90 @@ export const ONE_PAGE_TEMPLATES: WebTemplate[] = [
       typography: { zh: '高辨识度无衬线公益陈述配合醒目成活率百分比大字。', en: 'Clear civic sans-serif narration paired with bold pelagic impact numbers.' },
       motionAndEffects: { zh: '滑动条交互选择认养珊瑚株数，即时换算修复海域面积与支持反馈。', en: 'Range slider translating coral fragment count into restored square meters.' },
       fullPrompt: { zh: '打造一个单页纵向海洋公益生态修复网站（#071A2F + #2EC4B6 + #FF6B6B）：从上到下依次展示已种植株数指标、幼苗成活率及交互式认捐面积试算器。', en: 'Design a single-route marine coral restoration page in #071A2F, #2EC4B6, and #FF6B6B with live impact tiles and interactive sponsorship slider.' },
+    },
+  },
+  {
+    id: 'onepage-cli-manpage',
+    name: { zh: '单页・Unix Man手册全栈简历', en: 'Unix Manpage Full-Stack CV' },
+    styleName: { zh: '单页 POSIX 手册终端风', en: 'One-Page POSIX Manpage' },
+    description: { zh: '复刻经典 Linux man 手册页的单路由全栈求职简历，按 SYNOPSIS / OPTIONS / HISTORY / EXIT 0 从上至下展示。', en: 'Single-route Unix man(1) manual resume scrolling vertically through synopsis, stack flags, history, and curl hire action.' },
+    category: 'one-page',
+    industry: 'career',
+    tags: { zh: ['单页长卷', '全栈简历', 'Man手册', '终端极客'], en: ['One-Page', 'Full-Stack CV', 'Manpage', 'Terminal'] },
+    pages: SINGLE_ROUTE_PAGE,
+    accentGradient: 'from-emerald-500 via-amber-500 to-zinc-950',
+    accentColor: '#22C55E',
+    recommendedTheme: 'dark',
+    component: markRaw(OnePageCliManpageTemplate),
+    prompt: {
+      designPhilosophy: { zh: '以开发者最熟悉的 Unix man(1) 手册结构组织履历，全等宽绿琥珀配色呈现极高技术辨识度。', en: 'Structured like a POSIX Unix man-page manual using phosphor green and amber on obsidian terminal surfaces.' },
+      colorPalette: ['#090D0A', '#22C55E', '#F59E0B', '#FAF8F2'],
+      typography: { zh: '全等宽 CLI 指令段配合清晰高亮选项标签（--vue3-ts / --go-fiber）。', en: 'End-to-end monospace manual sections paired with interactive flag badges.' },
+      motionAndEffects: { zh: '页内 OPTIONS 区可按 FE/BE/OPS 动态过滤技术参数，底部可点击预约时段执行模拟 curl 邀约。', en: 'Interactive layer flags filter and stateful curl interview scheduler returning EXIT 0.' },
+      fullPrompt: { zh: '请构建一套 Unix man(1) 手册风格的单页全栈求职简历：#090D0A 底配 #22C55E 与 #F59E0B，纵向依次呈现 SYNOPSIS 命令块、可筛选 OPTIONS 技术栈、HISTORY 履历及 curl 面试邀约。', en: 'Build a Unix man(1) styled one-page full-stack CV in #090D0A, #22C55E, and #F59E0B flowing through SYNOPSIS, filterable OPTIONS flags, HISTORY, and curl hiring CTA.' },
+    },
+  },
+  {
+    id: 'onepage-vscode-scroll',
+    name: { zh: '单页・VS Code 代码大纲极客简历', en: 'VS Code Outline Full-Stack CV' },
+    styleName: { zh: '单页 IDE 源码缓冲区风', en: 'One-Page IDE Buffer CV' },
+    description: { zh: '延续 IDE 代码名片质感，打造单页纵向源码阅读器：TS 接口声明、package.json 依赖检视与 Git Diff 战绩。', en: 'Single-route VS Code / GitHub Dark IDE resume uniting TypeScript profile AST, package dependency toggle, and Git Diff impact.' },
+    category: 'one-page',
+    industry: 'career',
+    tags: { zh: ['单页长卷', '全栈简历', 'VS Code', 'Git Diff'], en: ['One-Page', 'Full-Stack CV', 'VS Code', 'TypeScript'] },
+    pages: SINGLE_ROUTE_PAGE,
+    accentGradient: 'from-sky-500 via-violet-500 to-slate-950',
+    accentColor: '#38BDF8',
+    recommendedTheme: 'dark',
+    component: markRaw(OnePageVsCodeScrollTemplate),
+    prompt: {
+      designPhilosophy: { zh: '让招聘方像阅读一份优雅的 TypeScript 模块一样从头划到尾，融合代码块、package.json 与 Diff。', en: 'Designed like a crisp IDE code buffer allowing recruiters to scroll smoothly through AST interfaces, dependencies, and git diffs.' },
+      colorPalette: ['#0D1117', '#38BDF8', '#C084FC', '#10B981'],
+      typography: { zh: '代码语法高亮块与干净可读的工程简历正文字体交错排布。', en: 'Syntax-highlighted TS blocks balanced with readable sans engineering bullets.' },
+      motionAndEffects: { zh: 'package.json 区支持 runtime/infra 依赖切换，底栏内嵌 IDE 终端立即运行沟通指令。', en: 'Inline dependencies vs infraDependencies switcher and embedded IDE terminal CTA.' },
+      fullPrompt: { zh: '制作一个单路由 VS Code 代码大纲风全栈工程师简历（#0D1117 + #38BDF8）：从顶部文件路径条、TS 接口名片、package.json 切换、Git Diff 量化成果到内嵌终端预约条从上而下展开。', en: 'Create a VS Code one-page full-stack resume in #0D1117 & #38BDF8 flowing through breadcrumb header, TS interface card, package.json toggle, git diff stats, and terminal footer.' },
+    },
+  },
+  {
+    id: 'onepage-htop-telemetry',
+    name: { zh: '单页・Htop 进程监控风全栈简历', en: 'Htop Process Monitor Full-Stack CV' },
+    styleName: { zh: '单页 TUI 遥测看板风', en: 'One-Page Htop Monitor CV' },
+    description: { zh: '将全栈能力可视化为 Linux htop 进程与 CPU 进度条的硬核单页简历，含负载模式切换与端口监听项目卡。', en: 'Linux htop inspired vertical full-stack resume featuring live skill load bars, PID career processes, open-source ports, and F9 signal.' },
+    category: 'one-page',
+    industry: 'career',
+    tags: { zh: ['单页长卷', '全栈简历', 'Htop监控', '极客TUI'], en: ['One-Page', 'Full-Stack CV', 'Htop', 'Linux TUI'] },
+    pages: SINGLE_ROUTE_PAGE,
+    accentGradient: 'from-emerald-400 via-sky-500 to-slate-950',
+    accentColor: '#10B981',
+    recommendedTheme: 'dark',
+    component: markRaw(OnePageHtopTelemetryTemplate),
+    prompt: {
+      designPhilosophy: { zh: '用系统工程师最热爱的 htop 监控界面比喻个人多栈并发承载力，一目了然展示 SLA 与开源端口。', en: 'Reimagines a full-stack career profile as a live Linux htop TUI showing concurrent stack load meters and high-SLA PIDs.' },
+      colorPalette: ['#07090E', '#10B981', '#38BDF8', '#FBBF24'],
+      typography: { zh: '全等宽监控表头与百分比计量条呈现极强系统工程美学。', en: 'Monospace process headers paired with high-contrast color progress bars.' },
+      motionAndEffects: { zh: '支持“Normal Load / Peak Architecture”实时拉动技能负载条比例，底栏 F9 一键发送面试信号。', en: 'Interactive Load Mode switcher dynamically animating skill meters plus F9 interview signal trigger.' },
+      fullPrompt: { zh: '设计一个 Linux htop 进程监控风格的单页全栈求职简历（#07090E + #10B981 + #38BDF8）：上方展示可切换模式的技术栈进度条、中部展示 PID 履历进程表、底部展示监听端口开源项目及 F9 功能条。', en: 'Build a single-page Linux htop full-stack CV in #07090E, #10B981, and #38BDF8 with mode-reactive stack meters, PID experience rows, port projects, and F9 CTA.' },
+    },
+  },
+  {
+    id: 'onepage-tmux-devtools',
+    name: { zh: '单页・Tmux 多窗格全栈工作台简历', en: 'Tmux Multi-Pane Full-Stack CV' },
+    styleName: { zh: '单页 Tmux 终端分屏风', en: 'One-Page Tmux Session CV' },
+    description: { zh: '仿 tmux 工作区纵向分窗排版，把个人概述、SQL 技能查询器、Git Graph 与 SSH 主题预约整合为一页到底长卷。', en: 'Single-route tmux workspace CV stacking SQL skill query panes, git commit graph, and SSH interview topic handshake.' },
+    category: 'one-page',
+    industry: 'career',
+    tags: { zh: ['单页长卷', '全栈简历', 'Tmux窗格', 'SQL查询'], en: ['One-Page', 'Full-Stack CV', 'Tmux', 'SQL'] },
+    pages: SINGLE_ROUTE_PAGE,
+    accentGradient: 'from-blue-400 via-lime-400 to-slate-950',
+    accentColor: '#82AAFF',
+    recommendedTheme: 'dark',
+    component: markRaw(OnePageTmuxDevtoolsTemplate),
+    prompt: {
+      designPhilosophy: { zh: '把 Tmux 的多窗格工作流改成从上至下串联的终端面板（Pane 01-04），兼顾极客趣味与顺滑长卷阅读体验。', en: 'Transforms tmux pane multiplexing into stacked vertical session panes blending SQL filtering with ASCII git graphs.' },
+      colorPalette: ['#0F111A', '#82AAFF', '#C3E88D', '#FFCB6B'],
+      typography: { zh: 'TokyoNight / Gruvbox 语法高对比文字搭配清晰左竖线 Git 分支节点。', en: 'Crisp TokyoNight syntax hues aligned with bordered git commit timeline nodes.' },
+      motionAndEffects: { zh: '窗格 02 内嵌实时 SQL WHERE 过滤技能行，底栏可选定面试技术主题执行 SSH 握手。', en: 'Live SQL WHERE filter chips for skill query and SSH topic selector.' },
+      fullPrompt: { zh: '打造一套 Tmux 分屏工作台风的单页全栈求职简历（#0F111A + #82AAFF + #C3E88D）：纵向分为个人档案窗格、交互式 SELECT 技能筛选窗格、git log 树状经历窗格与 SSH 预约底栏。', en: 'Design a tmux multi-pane single-scroll full-stack CV in #0F111A, #82AAFF, and #C3E88D with SQL skill WHERE filter, git graph log, and SSH interview bar.' },
     },
   },
 ]

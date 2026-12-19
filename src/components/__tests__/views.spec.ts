@@ -70,24 +70,24 @@ describe('Candy Page 核心页面与交互测试', () => {
       },
     })
 
-    expect(wrapper.text()).toContain('共找到 80 套模版')
-    expect(wrapper.text()).toContain('第 1 / 9 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('共找到 84 套模版')
+    expect(wrapper.text()).toContain('第 1 / 10 页 · 每页 9 套')
 
-    // 点击第 9 页展示最后 8 套单页长卷模版
-    await wrapper.find('[data-testid="page-btn-9"]').trigger('click')
-    expect(wrapper.text()).toContain('第 9 / 9 页 · 每页 9 套')
-    expect(wrapper.text()).toContain('单页・全栈架构师一页式长卷简历')
-    expect(wrapper.text()).toContain('单页・深海珊瑚礁生态修复计划')
+    // 点击第 10 页展示最后 3 套极客单页全栈求职模版
+    await wrapper.find('[data-testid="page-btn-10"]').trigger('click')
+    expect(wrapper.text()).toContain('第 10 / 10 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('单页・VS Code 代码大纲极客简历')
+    expect(wrapper.text()).toContain('单页・Tmux 多窗格全栈工作台简历')
 
-    // 点击「单页长卷」分类筛选（共 20 套，分页为 3 页）
+    // 点击「单页长卷」分类筛选（共 24 套，分页为 3 页）
     await wrapper.find('[data-testid="category-pill-one-page"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 20 套模版')
+    expect(wrapper.text()).toContain('共找到 24 套模版')
     expect(wrapper.text()).toContain('第 1 / 3 页 · 每页 9 套')
 
-    // 点击求职简历行业筛选（恢复分类全部后共 12 套，自动分页为 2 页）
+    // 点击求职简历行业筛选（恢复分类全部后共 16 套，自动分页为 2 页）
     await wrapper.find('[data-testid="category-pill-all"]').trigger('click')
     await wrapper.find('[data-testid="industry-pill-career"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 12 套模版')
+    expect(wrapper.text()).toContain('共找到 16 套模版')
     expect(wrapper.text()).toContain('第 1 / 2 页 · 每页 9 套')
 
     // 重置后点击电商分类胶囊
