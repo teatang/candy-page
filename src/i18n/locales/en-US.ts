@@ -18,7 +18,7 @@ export default {
     toggleLang: '切换为中文',
   },
   hero: {
-    badge: '53 Curated Multi-Page Templates · Day/Night & i18n Ready',
+    badge: '60 Curated Multi-Page Templates · Day/Night & i18n Ready',
     titleLine1: 'Pick your next web aesthetic',
     titleHighlight: 'like choosing artisan candy',
     subtitle:
@@ -93,7 +93,7 @@ export default {
     steps: [
       {
         title: '1. Filter by Type & Industry',
-        desc: 'Browse 53 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
+        desc: 'Browse 60 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
       },
       {
         title: '2. Preview Live & Toggle Modes',
@@ -116,6 +116,9 @@ export default {
     templateTheme: 'Preview Mode',
     dayMode: 'Day',
     nightMode: 'Night',
+    motionOn: 'Motion On',
+    motionOff: 'Motion Off',
+    motionTooltip: 'Toggle template motion choreography ({name})',
     promptPanelTitle: 'AI Replication Prompt',
     promptPanelSubtitle: 'Copy this prompt into any AI coding assistant to recreate this exact style',
     copyPromptBtn: 'Copy Full Prompt',

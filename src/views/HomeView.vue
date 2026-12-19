@@ -28,6 +28,7 @@ import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
 import TemplateCard from '@/components/templates/TemplateCard.vue'
 import PromptModal from '@/components/templates/PromptModal.vue'
+import TemplateMotionStage from '@/components/templates/TemplateMotionStage.vue'
 
 /**
  * 糖果网页 (Candy Page) 炫酷动效首页
@@ -224,11 +225,13 @@ const handlePageChange = (nextPage: number) => {
                 <!-- 缩略实时渲染当前轮播焦点模版 -->
                 <div class="relative h-[300px] sm:h-[320px] w-full overflow-hidden">
                   <div class="origin-top-left scale-[0.44] sm:scale-[0.52] w-[1080px] pointer-events-none select-none">
-                    <component
-                      :is="activeFeatured.component"
-                      :dark="appStore.isDark"
-                      :locale="appStore.locale"
-                    />
+                    <TemplateMotionStage :template-id="activeFeatured.id">
+                      <component
+                        :is="activeFeatured.component"
+                        :dark="appStore.isDark"
+                        :locale="appStore.locale"
+                      />
+                    </TemplateMotionStage>
                   </div>
 
                   <!-- 右下角快捷入口 -->

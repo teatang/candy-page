@@ -9,6 +9,7 @@ import SiteHeader from '@/components/layout/SiteHeader.vue'
 import HomeView from '@/views/HomeView.vue'
 import TemplatePreviewView from '@/views/TemplatePreviewView.vue'
 import ContactView from '@/views/ContactView.vue'
+import TemplateMotionStage from '@/components/templates/TemplateMotionStage.vue'
 
 /**
  * 创建测试用路由实例
@@ -69,18 +70,19 @@ describe('Candy Page 核心页面与交互测试', () => {
       },
     })
 
-    expect(wrapper.text()).toContain('共找到 53 套模版')
-    expect(wrapper.text()).toContain('第 1 / 6 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('共找到 60 套模版')
+    expect(wrapper.text()).toContain('第 1 / 7 页 · 每页 9 套')
 
-    // 点击第 6 页展示最后 8 套模版
-    await wrapper.find('[data-testid="page-btn-6"]').trigger('click')
-    expect(wrapper.text()).toContain('第 6 / 6 页 · 每页 9 套')
-    expect(wrapper.text()).toContain('开源组织与赞助者中心')
+    // 点击第 7 页展示最后 6 套软件工程师求职模版
+    await wrapper.find('[data-testid="page-btn-7"]').trigger('click')
+    expect(wrapper.text()).toContain('第 7 / 7 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('Neovim 分屏极客全栈简历')
+    expect(wrapper.text()).toContain('API 文档规范极客全栈简历')
 
-    // 点击求职简历行业筛选
+    // 点击求职简历行业筛选（共 11 套，自动分页为 2 页）
     await wrapper.find('[data-testid="industry-pill-career"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 4 套模版')
-    expect(wrapper.text()).toContain('第 1 / 1 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('共找到 11 套模版')
+    expect(wrapper.text()).toContain('第 1 / 2 页 · 每页 9 套')
 
     // 重置后点击电商分类胶囊
     await wrapper.find('[data-testid="industry-pill-all"]').trigger('click')
@@ -116,6 +118,19 @@ describe('Candy Page 核心页面与交互测试', () => {
     expect(wrapper.text()).toContain('赛博霓虹 AI 云平台')
     expect(wrapper.find('[data-testid="full-prompt-text"]').text()).toContain('赛博朋克霓虹风格')
 
+    // 校验模版动效舞台挂载及风格切换开关
+    const motionStage = wrapper.find('[data-testid="template-motion-stage"]')
+    expect(motionStage.exists()).toBe(true)
+    expect(motionStage.attributes('data-motion')).toBe('cyber')
+
+    const motionBtn = wrapper.find('[data-testid="template-motion-toggle"]')
+    expect(motionBtn.text()).toContain('赛博脉冲')
+    await motionBtn.trigger('click')
+    expect(motionBtn.text()).toContain('动效关')
+    expect(motionStage.classes()).not.toContain('is-animating')
+    await motionBtn.trigger('click')
+    expect(motionBtn.text()).toContain('赛博脉冲')
+
     // 切换预览画布日夜模式
     const themeBtn = wrapper.find('[data-testid="template-theme-toggle"]')
     expect(themeBtn.text()).toContain('日间')
@@ -141,6 +156,25 @@ describe('Candy Page 核心页面与交互测试', () => {
     // 点击复制提示词
     await wrapper.find('[data-testid="copy-prompt-btn"]').trigger('click')
     expect(writeTextMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('TemplateMotionStage 根据模版 ID 分配对应的动效风格类名与标记', () => {
+    const wrapper = mount(TemplateMotionStage, {
+      props: {
+        templateId: 'swiss-bauhaus',
+        activePage: 'cover',
+        enabled: true,
+      },
+      slots: {
+        default: '<div class="mock-tpl">Swiss Content</div>',
+      },
+    })
+
+    const stage = wrapper.find('[data-testid="template-motion-stage"]')
+    expect(stage.attributes('data-motion')).toBe('swiss')
+    expect(stage.classes()).toContain('candy-template-stage')
+    expect(stage.classes()).toContain('is-animating')
+    expect(wrapper.text()).toContain('Swiss Content')
   })
 
   it('TemplatePreviewView 在访问不存在的模版 ID 时展示友好提示', async () => {

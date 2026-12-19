@@ -20,9 +20,16 @@ import ResumePmTemplate from '@/templates/ResumePmTemplate.vue'
 import EvChargingMapTemplate from '@/templates/EvChargingMapTemplate.vue'
 import GlampingCampTemplate from '@/templates/GlampingCampTemplate.vue'
 import OpenSourceSponsorTemplate from '@/templates/OpenSourceSponsorTemplate.vue'
+import ResumeBackendArchTemplate from '@/templates/ResumeBackendArchTemplate.vue'
+import ResumeAiEngTemplate from '@/templates/ResumeAiEngTemplate.vue'
+import ResumeMobileEngTemplate from '@/templates/ResumeMobileEngTemplate.vue'
+import ResumeCliTerminalTemplate from '@/templates/ResumeCliTerminalTemplate.vue'
+import ResumeGitProfileTemplate from '@/templates/ResumeGitProfileTemplate.vue'
+import ResumeNeovimBufferTemplate from '@/templates/ResumeNeovimBufferTemplate.vue'
+import ResumeOpenapiSwaggerTemplate from '@/templates/ResumeOpenapiSwaggerTemplate.vue'
 
 /**
- * 糖果网页扩展模版库第二辑（第 34 套至第 53 套）
+ * 糖果网页扩展模版库第二辑（第 34 套至第 60 套）
  * 涵盖航天遥测、国际律所、拳击健身、复古漫画、安全雷达、巴黎香氛、萌宠医疗、
  * 科技通讯、银盐摄影、加密云盘、数字双年展、江户前寿司、口语教练、都市豪宅、
  * 合成器工作站、城市马拉松、AI产品经理简历、超充看板、星空露营与开源赞助中心
@@ -546,6 +553,293 @@ export const EXTRA_TEMPLATES_PART2: WebTemplate[] = [
       typography: { zh: '仓库路径、提交次数与路线图季度全部采用等宽字体，正文简洁直白。', en: 'Monospace repo slugs, commit counts, and quarterly roadmap milestones.' },
       motionAndEffects: { zh: '顶部 Star 按钮支持实时点击增长，赞助页支持一键确认月度赞助。', en: 'Interactive Star counter button and stateful monthly sponsor confirmation.' },
       fullPrompt: { zh: '请设计一个「极客开源社区风」的开源组织主页（4 个页面）：GitHub 暗灰底 (#0D1117) 配赞助粉 (#EC4899)，包含可点击 Star 计数、开源仓库、贡献者榜单、赞助与路线图页。', en: 'Design an Open Source Collective site in #0D1117 & #EC4899 with clickable Star badge, Repos, Contributors, Sponsors, and Roadmap pages.' },
+    },
+  },
+  {
+    id: 'resume-backend-arch',
+    name: { zh: '分布式架构师白皮书简历', en: 'Distributed Systems Architect CV' },
+    styleName: { zh: '技术架构蓝图网格风', en: 'Systems Architecture Blueprint' },
+    description: {
+      zh: '面向后端与云原生架构师的蓝图求职简历，突出百万 QPS 指标、核心分布式系统拆解、RFC 文档与技术面邀约。',
+      en: 'Blueprint-grid backend architect resume spotlighting 1.2M QPS metrics, distributed ledger case studies, RFCs, and system-design booking.',
+    },
+    category: 'portfolio',
+    industry: 'career',
+    tags: { zh: ['求职简历', '后端架构师', '分布式系统', '蓝图风'], en: ['Resume', 'Backend Architect', 'Distributed', 'Blueprint'] },
+    pages: [
+      { id: 'profile', label: { zh: '架构档案', en: 'Profile' } },
+      { id: 'systems', label: { zh: '核心系统', en: 'Systems' } },
+      { id: 'rfcs', label: { zh: 'RFC 方案', en: 'RFCs' } },
+      { id: 'interview', label: { zh: '技术面邀约', en: 'Interview' } },
+    ],
+    accentGradient: 'from-indigo-600 via-blue-600 to-slate-900',
+    accentColor: '#4F46E5',
+    recommendedTheme: 'dark',
+    component: markRaw(ResumeBackendArchTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '以 32px 蓝图网格与等宽性能指标（1.2M QPS / 99.995% SLA）营造严谨的后端与基础设施工程师个人品牌。',
+        en: '32px blueprint gridlines and monospace throughput metrics (1.2M QPS / 99.995% SLA) establish systems-engineering credibility.',
+      },
+      colorPalette: ['#090D16', '#4F46E5', '#10B981', '#F4F6FA'],
+      typography: {
+        zh: '等宽技术索引编号搭配紧凑现代无衬线标题，保证长篇系统拆解清晰易读。',
+        en: 'Monospace RFC & system codes paired with crisp sans-serif architectural summaries.',
+      },
+      motionAndEffects: {
+        zh: '支持 Go/Rust/K8s 技术栈标签切换、核心系统左右分栏点击切换与一键预约系统设计面试。',
+        en: 'Interactive Go/Rust/K8s stack toggle, split-pane system explorer, and stateful interview scheduling.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「技术架构蓝图网格风」的分布式后端架构师求职简历网站：深空蓝黑 (#090D16) 配 32px 靛蓝蓝图网格，包含架构档案（QPS/SLA指标 + Go/Rust/K8s 切换）、核心系统分栏、RFC 文档列表与系统设计面试邀约 4 个页面。',
+        en: 'Build a Systems Architecture Blueprint backend architect resume site in #090D16 with 32px indigo gridlines, QPS/SLA metrics, Go/Rust/K8s tabs, Systems split-view, RFCs, and Interview pages.',
+      },
+    },
+  },
+  {
+    id: 'resume-ai-eng',
+    name: { zh: 'AI 与大模型全栈工程师主页', en: 'AI & LLM Agent Engineer CV' },
+    styleName: { zh: '赛博实验室玻璃风', en: 'AI Lab Glassmorphism' },
+    description: {
+      zh: '展示 Multi-Agent 编排、混合检索 RAG 与评测基准对比柱状图的 AI 应用工程师求职名片。',
+      en: 'AI application engineer resume featuring agent architectures, RAG metrics, interactive eval comparison bars, and team connect.',
+    },
+    category: 'landing',
+    industry: 'career',
+    tags: { zh: ['求职简历', 'AI工程师', 'Agent实战', '评测柱图'], en: ['Resume', 'AI Engineer', 'LLM Agent', 'Eval'] },
+    pages: [
+      { id: 'bio', label: { zh: 'AI 履历', en: 'AI Profile' } },
+      { id: 'agents', label: { zh: '智能体作品', en: 'Agents' } },
+      { id: 'benchmarks', label: { zh: '评测基准', en: 'Benchmarks' } },
+      { id: 'connect', label: { zh: '团队直连', en: 'Connect' } },
+    ],
+    accentGradient: 'from-violet-600 via-cyan-500 to-slate-900',
+    accentColor: '#8B5CF6',
+    recommendedTheme: 'dark',
+    component: markRaw(ResumeAiEngTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '融合未来感紫青极光弥散球与毛玻璃评测卡片，直接用真实准确率和 Token 成本降幅证明 AI 工程落地能力。',
+        en: 'Violet-cyan aura blurs and frosted glass eval cards prove production AI engineering impact with hard accuracy and cost metrics.',
+      },
+      colorPalette: ['#090814', '#8B5CF6', '#06B6D4', '#10B981'],
+      typography: {
+        zh: '特粗无衬线标题搭配等宽模型技术栈徽章与准确率大字指标。',
+        en: 'Extra-bold sans-serif headlines paired with monospace tool-call accuracy readouts.',
+      },
+      motionAndEffects: {
+        zh: '评测页支持 Optimized 与 Baseline 方案切换，动态动画对比进度条高度；直连页支持岗位方向切换。',
+        en: 'Interactive Optimized vs Baseline eval benchmark bar toggle and role-targeted team ping.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「赛博实验室玻璃风」的 AI 大模型应用工程师求职网站：暗紫夜空 (#090814) 配紫青渐变胶囊与毛玻璃卡片，包含 AI 履历与核心指标、智能体项目、可切换优化/基线对比的评测柱图与岗位直连 4 个页面。',
+        en: 'Design an AI Lab Glassmorphism resume site in #090814 with violet-cyan pills, AI Profile metrics, Agents showcase, toggleable Optimized vs Baseline Benchmarks, and Connect pages.',
+      },
+    },
+  },
+  {
+    id: 'resume-mobile-eng',
+    name: { zh: '跨平台移动与图形工程师名片', en: 'iOS & Flutter Mobile SWE CV' },
+    styleName: { zh: '苹果设备拟物 Bento 风', en: 'Mobile Craft Bento' },
+    description: {
+      zh: '苹果级圆角 Bento 卡片结合 ProMotion 120Hz 切换开关、上线 App 平台筛选与 4.9★ 装机成绩单。',
+      en: 'Apple-inspired squircle Bento resume with ProMotion 120Hz badge toggle, iOS/Flutter app filter, and 3.2M+ install metrics.',
+    },
+    category: 'portfolio',
+    industry: 'career',
+    tags: { zh: ['求职简历', '移动开发', 'iOS/Flutter', 'Bento风'], en: ['Resume', 'Mobile SWE', 'iOS & Flutter', 'Bento'] },
+    pages: [
+      { id: 'overview', label: { zh: '工程师名片', en: 'Overview' } },
+      { id: 'apps', label: { zh: '上线应用', en: 'Shipped Apps' } },
+      { id: 'stack', label: { zh: '核心技术', en: 'Tech Stack' } },
+      { id: 'offer', label: { zh: '入职沟通', en: 'Hire & Demo' } },
+    ],
+    accentGradient: 'from-blue-500 via-sky-500 to-zinc-800',
+    accentColor: '#3B82F6',
+    recommendedTheme: 'light',
+    component: markRaw(ResumeMobileEngTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '致敬原生 iOS 人机界面规范：大圆角（rounded-3xl）柔和卡片、系统蓝高亮与高信任度 App Store 指标。',
+        en: 'Inspired by Apple HIG clarity: generous rounded-3xl squircle surfaces, system blue accents, and verified App Store metrics.',
+      },
+      colorPalette: ['#F5F5F7', '#3B82F6', '#000000', '#1C1C1E'],
+      typography: {
+        zh: '紧凑现代无衬线字体突出下载量与无崩溃率，体现移动端工程师对细节的极致追求。',
+        en: 'Tight geometric sans-serif copy highlighting crash-free rates and install milestones.',
+      },
+      motionAndEffects: {
+        zh: '顶部支持 ProMotion 120Hz / 60Hz 刷新率徽章切换，应用页支持 ALL/iOS/Flutter 平台过滤。',
+        en: 'Header ProMotion 120Hz/60Hz toggle, iOS/Flutter app filter, and live demo booking button.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「苹果设备拟物 Bento 风」的移动端软件工程师求职简历网站：系统浅灰 (#F5F5F7) / 纯黑 (#000000) 配系统蓝 (#3B82F6) 圆角卡片，包含工程师名片、按 iOS/Flutter 筛选的上线应用、底层技术栈与实机演示预约 4 个页面。',
+        en: 'Create a Mobile Craft Bento resume site in #F5F5F7 / #000000 with #3B82F6 squircle cards, ProMotion toggle, filterable Shipped Apps, Tech Stack, and Demo booking.',
+      },
+    },
+  },
+  {
+    id: 'resume-cli-terminal',
+    name: { zh: '极客终端命令行全栈简历', en: 'Unix Terminal Full-Stack CV' },
+    styleName: { zh: '极客 Zsh 终端简历风', en: 'Unix Shell Terminal CV' },
+    description: {
+      zh: '以 Unix Zsh/Tmux 终端窗口打造的极客全栈工程师求职名片，内置可点击命令执行窗、Git Commit 履历流与开源项目过滤。',
+      en: 'Zsh/Tmux-inspired full-stack engineer CV featuring interactive CLI command runner, git-log career timeline, and repo filter.',
+    },
+    category: 'portfolio',
+    industry: 'career',
+    tags: { zh: ['求职简历', '全栈工程师', '终端CLI', 'Git履历'], en: ['Resume', 'Full-Stack', 'CLI Terminal', 'Git Log'] },
+    pages: [
+      { id: 'whoami', label: { zh: '终端名片', en: '$ whoami' } },
+      { id: 'history', label: { zh: '职业轨迹', en: '$ git log' } },
+      { id: 'repos', label: { zh: '开源造轮', en: '$ ls repos' } },
+      { id: 'ping', label: { zh: '握手直连', en: '$ ssh hire' } },
+    ],
+    accentGradient: 'from-emerald-500 via-amber-400 to-slate-900',
+    accentColor: '#10B981',
+    recommendedTheme: 'dark',
+    component: markRaw(ResumeCliTerminalTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '致敬开发者日常使用的 Zsh 与 Tmux 终端环境：夜间为经典荧光绿磷光暗底 (#070B09)，日间为经典 Solarized 暖纸配色 (#FDF6E3)，底部保留 tmux 状态条。',
+        en: 'Authentic Unix Zsh & Tmux aesthetic: phosphor emerald dark (#070B09) paired with Solarized Cream light (#FDF6E3) and a tmux status bar.',
+      },
+      colorPalette: ['#070B09', '#10B981', '#F59E0B', '#FDF6E3', '#268BD2'],
+      typography: {
+        zh: '全局等宽编程字体展示 CLI 命令、Git Commit Hash 与 JSON 输出，人物简介采用清晰无衬线体提升易读性。',
+        en: 'Terminal monospace for shell commands, commit hashes, and JSON payloads paired with clean sans-serif bio copy.',
+      },
+      motionAndEffects: {
+        zh: '右侧命令执行窗支持点击切换 `$ summary` / `$ uptime` / `$ stack` 实时输出 JSON；职业轨迹页支持按 Commit Hash 展开详情。',
+        en: 'Interactive CLI tab runner (`$ summary`, `$ uptime`, `$ stack`), git-log commit selector, and curl POST interview handshake.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「极客 Zsh 终端简历风」的全栈软件工程师求职自我介绍网站：顶部为带三色窗口圆点与 `$ whoami / $ git log / $ ls repos / $ ssh hire` 标签的终端窗口；主页左侧展示求职定位与 `$ wget resume.pdf` 按钮，右侧内置可切换执行命令的终端输出黑框；其余页面包含 Commit Hash 工作履历、可按 TS/GO 筛选的开源造轮项目与 `$ curl -X POST` 面试预约页。',
+        en: 'Design a Unix Shell Terminal CV site for a Full-Stack Engineer with `$ whoami`, `$ git log`, `$ ls repos`, and `$ ssh hire` tabs, interactive command output window, TS/GO repo filter, and tmux footer.',
+      },
+    },
+  },
+  {
+    id: 'resume-git-profile',
+    name: { zh: '极客 Git 热力图全栈简历', en: 'Git Heatmap Full-Stack CV' },
+    styleName: { zh: 'Git 主页热力图风', en: 'Git Profile & Heatmap' },
+    description: {
+      zh: '融合 GitHub 个人主页与 Linear 风格的端到端全栈简历，内置 28 天可切换年份代码热力图、置顶仓库、PR 式履历与全栈图谱。',
+      en: 'GitHub-inspired full-stack engineer profile featuring a 2025/2026 commit heatmap, README bio, PR career changelog, and 3-layer stack map.',
+    },
+    category: 'portfolio',
+    industry: 'career',
+    tags: { zh: ['求职简历', '全栈工程师', '热力图', 'Git主页'], en: ['Resume', 'Full-Stack', 'Heatmap', 'Git Profile'] },
+    pages: [
+      { id: 'overview', label: { zh: '开发者主页', en: 'Overview' } },
+      { id: 'commits', label: { zh: '履历 PR', en: 'Career PRs' } },
+      { id: 'architecture', label: { zh: '全栈图谱', en: 'Full-Stack Map' } },
+      { id: 'schedule', label: { zh: '发起邀约', en: 'Open Invite PR' } },
+    ],
+    accentGradient: 'from-emerald-500 via-purple-500 to-slate-900',
+    accentColor: '#238636',
+    recommendedTheme: 'dark',
+    component: markRaw(ResumeGitProfileTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '用工程师最引以为傲的代码贡献热力图、README.md 自述与 Merged PR 履历记录替代传统呆板表格简历。',
+        en: 'Replace dry resume tables with a developer-native Git profile: contribution heatmap, README bio, and Merged PR career milestones.',
+      },
+      colorPalette: ['#0D1117', '#238636', '#39D353', '#A855F7', '#F6F8FA'],
+      typography: {
+        zh: 'GitHub 经典系统无衬线体搭配等宽代码差异指标（+4,280 / -3,120）与仓库 Slug。',
+        en: 'GitHub-clean sans-serif paired with monospace diff counts (+4,280 / -3,120) and repository handles.',
+      },
+      motionAndEffects: {
+        zh: '支持顶部 Star Profile 实时计数切换、热力图 2026/2025 年份切换、三层全栈图谱切换及一键 Merge 面试邀请 PR。',
+        en: 'Interactive Star Profile toggle, 2026/2025 heatmap year switch, 3-layer Full-Stack Map tabs, and stateful Merge Interview PR action.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「Git 主页热力图风」的全栈工程师求职网站：左侧展示头像卡片与个人简介，右侧主栏展示 `README.md` 自我介绍、可切换 2026/2025 年份的绿色代码贡献热力图及置顶全栈仓库；其余页面包含带代码增删行数的 Merged PR 工作履历、前端/服务端/基础设施三层全栈技术图谱切换，以及一键 Merge 面试邀约 PR 页面。',
+        en: 'Build a Git Profile & Heatmap Full-Stack CV site with README bio card, 2026/2025 contribution heatmap, pinned repos, Merged PR career history, 3-layer stack switcher, and Merge Interview PR page.',
+      },
+    },
+  },
+  {
+    id: 'resume-neovim-buffer',
+    name: { zh: 'Neovim 分屏极客全栈简历', en: 'Neovim Split-Pane Full-Stack CV' },
+    styleName: { zh: 'Neovim TokyoNight 编辑器风', en: 'Neovim LazyVim Buffer' },
+    description: {
+      zh: '高度还原 Neovim 分屏文件树、行号代码槽与 Vim 状态栏的极客全栈简历，内置 Lua 配置式自我介绍与 Bash 面试脚本。',
+      en: 'Authentic Neovim split-pane resume with file tree explorer, line-numbered Lua profile, NORMAL/VISUAL bar, and bash interview runner.',
+    },
+    category: 'portfolio',
+    industry: 'career',
+    tags: { zh: ['求职简历', 'Neovim', '全栈工程师', '分屏编辑器'], en: ['Resume', 'Neovim', 'Full-Stack', 'TokyoNight'] },
+    pages: [
+      { id: 'about', label: { zh: 'about.lua', en: 'about.lua' } },
+      { id: 'career', label: { zh: 'career.json', en: 'career.json' } },
+      { id: 'projects', label: { zh: 'projects.ts', en: 'projects.ts' } },
+      { id: 'hire', label: { zh: 'hire.sh', en: 'hire.sh' } },
+    ],
+    accentGradient: 'from-indigo-500 via-purple-500 to-emerald-400',
+    accentColor: '#7AA2F7',
+    recommendedTheme: 'dark',
+    component: markRaw(ResumeNeovimBufferTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '复刻程序员偏爱的 Neovim TokyoNight 夜间主题 (#1A1B26 / #7AA2F7 / #9ECE6A) 与 Catppuccin Latte 日间主题 (#EFF1F5)，将个人简历包装为 4 个可切换的代码缓冲区。',
+        en: 'Capture Neovim TokyoNight (#1A1B26 / #7AA2F7 / #9ECE6A) & Catppuccin Latte (#EFF1F5) aesthetics by organizing the CV into 4 switchable editor buffers.',
+      },
+      colorPalette: ['#1A1B26', '#7AA2F7', '#9ECE6A', '#BB9AF7', '#EFF1F5'],
+      typography: {
+        zh: '左侧文件树、带行号 Lua 配置代码、Buffer 标签页及底部 Vim 状态条全部使用等宽字体，标题与经历说明使用清晰无衬线体。',
+        en: 'Monospace file tree, gutter line numbers, buffer tabs, and mode statusline paired with crisp sans-serif career summaries.',
+      },
+      motionAndEffects: {
+        zh: '支持点击左侧文件树或顶部 Buffer 标签切换 4 个页面，支持切换 `-- NORMAL --` / `-- VISUAL --` 模式徽章、`:w resume.pdf` 导出及 `./book_interview.sh` 执行反馈。',
+        en: 'Synced file-tree & buffer-tab navigation, NORMAL/VISUAL mode toggle, `:w resume.pdf` save confirmation, and `./book_interview.sh` script runner.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「Neovim 分屏编辑器风」的全栈工程师求职简历网站：顶部为 `nvim ~/resume/init.lua` 标签栏与可切换的 `-- NORMAL --` 徽章，左侧为 `📁 ~/resume` 树形文件导航，右侧为带行号的 `about.lua` 自我介绍代码块、`:w resume.pdf` 导出按钮，其余页面包含 `career.json` 公司履历切换、`projects.ts`（ALL/VUE/RUST 过滤）与 `hire.sh` 面试脚本执行页。',
+        en: 'Design a Neovim LazyVim Buffer full-stack engineer CV site with top buffer tabs, NORMAL/VISUAL toggle, left file tree, line-numbered `about.lua` snippet, `:w resume.pdf` button, `career.json` tabs, `projects.ts` filter, and `hire.sh` script runner.',
+      },
+    },
+  },
+  {
+    id: 'resume-openapi-swagger',
+    name: { zh: 'API 文档规范极客全栈简历', en: 'OpenAPI 3.1 Full-Stack CV' },
+    styleName: { zh: 'OpenAPI 交互文档风', en: 'OpenAPI / Swagger Spec' },
+    description: {
+      zh: '把全栈工程师个人履历设计为标准的 OpenAPI 3.1 交互接口文档，支持 Try it out 执行请求并返回 200 OK JSON 简历。',
+      en: 'Structure a full-stack engineer resume as an interactive OpenAPI 3.1 spec with "Try it out" JSON responses and a POST /invite form.',
+    },
+    category: 'portfolio',
+    industry: 'career',
+    tags: { zh: ['求职简历', 'OpenAPI', '全栈工程师', 'JSON交互'], en: ['Resume', 'OpenAPI', 'Full-Stack', 'Swagger'] },
+    pages: [
+      { id: 'profile', label: { zh: 'GET /candidate', en: 'GET /candidate' } },
+      { id: 'work', label: { zh: 'GET /experience', en: 'GET /experience' } },
+      { id: 'stack', label: { zh: 'GET /skills', en: 'GET /skills' } },
+      { id: 'hire', label: { zh: 'POST /invite', en: 'POST /invite' } },
+    ],
+    accentGradient: 'from-sky-500 via-emerald-500 to-amber-500',
+    accentColor: '#0EA5E9',
+    recommendedTheme: 'dark',
+    component: markRaw(ResumeOpenapiSwaggerTemplate),
+    prompt: {
+      designPhilosophy: {
+        zh: '用全栈工程师每天接触的 OpenAPI / Swagger 交互规范来表达自我：清晰的 HTTP Method 色标（GET 绿 / POST 琥珀）与可执行的 JSON 响应框。',
+        en: 'Present a full-stack engineer CV as an interactive OpenAPI 3.1 spec with semantic HTTP method badges (GET emerald / POST amber) and live JSON responses.',
+      },
+      colorPalette: ['#0B0E14', '#0EA5E9', '#10B981', '#F59E0B', '#F8FAFC'],
+      typography: {
+        zh: '接口路径、HTTP 状态码与 JSON 载荷采用高对比等宽字体，候选人简介采用干练无衬线体。',
+        en: 'High-contrast monospace for endpoint paths, status codes, and JSON payloads paired with crisp sans-serif bio headers.',
+      },
+      motionAndEffects: {
+        zh: '支持点击 `▶ Try it out` 切换显示 200 OK JSON 简历、按 FE/BE/INFRA 过滤技能矩阵以及发送 `POST /v1/invite` 返回 `201 Created`。',
+        en: 'Interactive "Try it out" execution toggle, company payload selector, FE/BE/INFRA skill filter, and stateful `POST /v1/invite` 201 confirmation.',
+      },
+      fullPrompt: {
+        zh: '请设计一个「OpenAPI 3.1 交互文档风」的全栈工程师求职网站：顶部导航采用 `GET /candidate`、`GET /experience`、`GET /skills`、`POST /invite` 四个端点标签；包含 Server URL 状态栏、可点击 `Try it out` 展示 `200 OK` JSON 个人档案、公司履历 JSON 切换、FE/BE/INFRA 分层技能筛选以及 `POST /v1/invite` 面试邀请提交返回 `201 Created`。',
+        en: 'Create an OpenAPI 3.1 Full-Stack CV site with 4 HTTP endpoint tabs (`GET /candidate`, `GET /experience`, `GET /skills`, `POST /invite`), Try-it-out 200 OK JSON payload, FE/BE/INFRA filter, and 201 Created invite trigger.',
+      },
     },
   },
 ]

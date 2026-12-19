@@ -20,12 +20,15 @@ import {
   Tablet,
   Type,
   Wand2,
+  Zap,
 } from 'lucide-vue-next'
 import { copyToClipboard } from '@/lib/utils'
+import { getTemplateMotionProfile, MOTION_PROFILE_META } from '@/data/motionProfiles'
 import { useAppStore } from '@/stores/app'
 import { useTemplateStore } from '@/stores/templates'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import TemplateMotionStage from '@/components/templates/TemplateMotionStage.vue'
 
 /**
  * 模版实时交互预览与 AI 提示词复刻工作台页面
@@ -60,6 +63,13 @@ watch(
     previewDark.value = val
   },
 )
+
+// 当前模版专属动效风格配置与开关
+const motionEnabled = ref(true)
+const motionProfile = computed(() =>
+  template.value ? getTemplateMotionProfile(template.value.id) : 'aura',
+)
+const motionMeta = computed(() => MOTION_PROFILE_META[motionProfile.value])
 
 // 右侧提示词工作台面板展开状态
 const showPromptPanel = ref(true)
@@ -229,6 +239,24 @@ const handleCopyHex = async (hex: string) => {
             </span>
           </Button>
 
+          <!-- 模版专属动效开关与风格徽章 -->
+          <Button
+            variant="outline"
+            size="sm"
+            @click="motionEnabled = !motionEnabled"
+            class="rounded-xl gap-1.5"
+            :title="t('preview.motionTooltip', { name: motionMeta.label[langKey] })"
+            data-testid="template-motion-toggle"
+          >
+            <Zap
+              class="h-3.5 w-3.5 transition-colors"
+              :class="motionEnabled ? 'text-primary' : 'text-muted-foreground'"
+            />
+            <span class="text-xs">
+              {{ motionEnabled ? motionMeta.label[langKey] : t('preview.motionOff') }}
+            </span>
+          </Button>
+
           <!-- 收藏 -->
           <Button
             variant="outline"
@@ -331,14 +359,20 @@ const handleCopyHex = async (hex: string) => {
               </button>
             </div>
 
-            <!-- 真实交互模版挂载点 -->
-            <div class="w-full">
-              <component
-                :is="template.component"
-                :dark="previewDark"
-                :locale="appStore.locale"
-                v-model:active-page="activeSubPage"
-              />
+            <!-- 真实交互模版挂载点（注入风格化动效舞台容器） -->
+            <div class="w-full overflow-hidden">
+              <TemplateMotionStage
+                :template-id="template.id"
+                :active-page="activeSubPage"
+                :enabled="motionEnabled"
+              >
+                <component
+                  :is="template.component"
+                  :dark="previewDark"
+                  :locale="appStore.locale"
+                  v-model:active-page="activeSubPage"
+                />
+              </TemplateMotionStage>
             </div>
           </div>
         </div>

@@ -16,7 +16,7 @@ import { enrichTemplatesPrompts } from '@/data/promptBuilder'
 
 /**
  * 糖果网页 (Candy Page) 核心模版注册表
- * 包含 53 套不同设计流派、跨行业的网页模版及其完整双语 AI 复刻提示词
+ * 包含 60 套不同设计流派、跨行业的网页模版及其完整双语 AI 复刻提示词
  */
 const BASE_TEMPLATES: WebTemplate[] = [
   {

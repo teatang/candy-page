@@ -186,3 +186,167 @@
 .template-list-leave-active {
   position: absolute;
 }
+
+/* ==================== 60 套模版专属动效体系 (.candy-template-stage) ==================== */
+@keyframes candy-enter-cyber {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: brightness(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes candy-enter-swiss {
+  0% {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes candy-enter-aura {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes candy-enter-luxury {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes candy-enter-terminal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes candy-enter-groove {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.01) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes candy-title-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 模版背景弥散球体持续柔和漂浮 */
+.candy-template-stage .blur-3xl {
+  animation: blob-drift 16s ease-in-out infinite;
+}
+
+/* 统一按钮触觉反馈 */
+.candy-template-stage button {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.candy-template-stage button:active {
+  transform: scale(0.97);
+}
+
+/* 标题与子内容进场动画 */
+.candy-template-stage.is-animating h1,
+.candy-template-stage.is-animating h2 {
+  animation: candy-title-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 6 种流派专属容器进场曲线 */
+.candy-template-stage.is-animating[data-motion='cyber'] > * {
+  animation: candy-enter-cyber 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.candy-template-stage.is-animating[data-motion='swiss'] > * {
+  animation: candy-enter-swiss 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.candy-template-stage.is-animating[data-motion='aura'] > * {
+  animation: candy-enter-aura 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.candy-template-stage.is-animating[data-motion='luxury'] > * {
+  animation: candy-enter-luxury 0.62s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+.candy-template-stage.is-animating[data-motion='terminal'] > * {
+  animation: candy-enter-terminal 0.24s ease-out both;
+}
+
+.candy-template-stage.is-animating[data-motion='groove'] > * {
+  animation: candy-enter-groove 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* 各流派卡片悬停微交互 */
+.candy-template-stage[data-motion='aura'] .rounded-2xl.border:hover,
+.candy-template-stage[data-motion='aura'] .rounded-3xl.border:hover,
+.candy-template-stage[data-motion='luxury'] .border:hover {
+  transform: translateY(-2px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.candy-template-stage[data-motion='cyber'] .rounded-xl.border:hover,
+.candy-template-stage[data-motion='cyber'] .rounded-2xl.border:hover {
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.16);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.candy-template-stage[data-motion='groove'] .rounded-2xl:hover,
+.candy-template-stage[data-motion='groove'] .border-2:hover {
+  transform: translateY(-2px);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 尊重系统减弱动效偏好设置 */
+@media (prefers-reduced-motion: reduce) {
+  .candy-template-stage,
+  .candy-template-stage * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

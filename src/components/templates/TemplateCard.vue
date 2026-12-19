@@ -9,6 +9,7 @@ import { useTemplateStore } from '@/stores/templates'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import TemplateMotionStage from '@/components/templates/TemplateMotionStage.vue'
 
 /**
  * 模版画廊展示卡片组件
@@ -62,11 +63,13 @@ const langKey = computed(() => (appStore.isZh ? 'zh' : 'en'))
       <!-- 等比缩放渲染容器（支持随主站日夜模式及中英双语同步） -->
       <div class="relative h-[180px] w-full overflow-hidden pointer-events-none select-none">
         <div class="origin-top-left scale-[0.34] sm:scale-[0.32] w-[1080px]">
-          <component
-            :is="template.component"
-            :dark="appStore.isDark"
-            :locale="appStore.locale"
-          />
+          <TemplateMotionStage :template-id="template.id">
+            <component
+              :is="template.component"
+              :dark="appStore.isDark"
+              :locale="appStore.locale"
+            />
+          </TemplateMotionStage>
         </div>
       </div>
 

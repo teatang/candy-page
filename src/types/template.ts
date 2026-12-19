@@ -41,6 +41,18 @@ export type TemplateIndustry =
 export type PreviewViewport = 'desktop' | 'tablet' | 'mobile'
 
 /**
+ * 模版专属动效体系枚举
+ * 根据模版视觉流派自动匹配对应的进入动画、悬停交互与氛围动效
+ */
+export type TemplateMotionProfile =
+  | 'cyber'
+  | 'swiss'
+  | 'aura'
+  | 'luxury'
+  | 'terminal'
+  | 'groove'
+
+/**
  * 双语文案结构
  */
 export interface BilingualText {

@@ -25,15 +25,16 @@
 ## 🚀 Key Features
 
 - **Animated Candy Hero**: Interactive mouse-tracking radial spotlight, drifting pastel/neon aura orbs, floating live component deck, and smooth `<TransitionGroup>` filtering.
-- **53 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (212 interactive pages total, covering SaaS, AI, E-Commerce, Career & Resumes, Aerospace, Legal, Sports, and more) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
+- **60 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (240 interactive pages total, covering SaaS, AI, E-Commerce, Full-Stack & Software Engineer Resumes, Aerospace, Legal, Sports, and more) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
+- **6 Style-Matched Motion Systems**: All 60 templates are paired with tailored GPU-accelerated entrance and micro-interaction choreography (`cyber`, `swiss`, `aura`, `luxury`, `terminal`, and `groove`), complete with a live motion toggle in the preview toolbar and `prefers-reduced-motion` accessibility support.
 - **Engineering-Grade AI Replication Prompts**: Every template includes a 5-section structured prompt covering exact Hex tokens, typography rules, motion specs, 4-page navigation layout, and `@container` responsive + Day/Night + i18n requirements for accurate one-click replication.
 - **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category, industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
-- **Day/Night Mode + Bilingual i18n**: Both the main platform and all 10 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
+- **Day/Night Mode + Bilingual i18n**: Both the main platform and all 60 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
 - **Modern Engineering Stack**: Built with Vue 3, TypeScript, Vue Router, Pinia, Tailwind CSS v4, shadcn-vue (`reka-ui`), and Vitest unit tests.
 
 ---
 
-## 🎨 53 Curated Template Styles
+## 🎨 60 Curated Template Styles
 
 | # | Template | Design Style | Category | Industry |
 | :-: | :--- | :--- | :--- | :--- |
@@ -90,6 +91,13 @@
 | 51 | **VoltGrid EV Charging Ops** (`ev-charging-map`) | EV Grid Telemetry | Dashboard | Automotive & EV |
 | 52 | **Starlight Glamping Camp** (`glamping-camp`) | Glamping Starry Night | E-Commerce | Travel & Resort |
 | 53 | **OpenForge OSS Collective** (`open-source-sponsor`) | Open Source Collective | SaaS Platform | Developer Tools |
+| 54 | **Distributed Systems Architect CV** (`resume-backend-arch`) | Systems Architecture Blueprint | Portfolio | Career & Resume |
+| 55 | **AI & LLM Agent Engineer CV** (`resume-ai-eng`) | AI Lab Glassmorphism | Landing Page | Career & Resume |
+| 56 | **iOS & Flutter Mobile SWE CV** (`resume-mobile-eng`) | Mobile Craft Bento | Portfolio | Career & Resume |
+| 57 | **Unix Terminal Full-Stack CV** (`resume-cli-terminal`) | Unix Shell Terminal CV | Portfolio | Career & Resume |
+| 58 | **Git Heatmap Full-Stack CV** (`resume-git-profile`) | Git Profile & Heatmap | Portfolio | Career & Resume |
+| 59 | **Neovim Split-Pane Full-Stack CV** (`resume-neovim-buffer`) | Neovim LazyVim Buffer | Portfolio | Career & Resume |
+| 60 | **OpenAPI 3.1 Full-Stack CV** (`resume-openapi-swagger`) | OpenAPI / Swagger Spec | Portfolio | Career & Resume |
 
 ---
 
