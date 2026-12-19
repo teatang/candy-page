@@ -121,6 +121,7 @@ export default {
     motionOn: 'Motion On',
     motionOff: 'Motion Off',
     motionTooltip: 'Toggle template motion choreography ({name})',
+    motionReplay: 'Replay',
     singlePageHint: 'Single-Route One-Page Scroll · All sections display sequentially from top to bottom',
     promptPanelTitle: 'AI Replication Prompt',
     promptPanelSubtitle: 'Copy this prompt into any AI coding assistant to recreate this exact style',

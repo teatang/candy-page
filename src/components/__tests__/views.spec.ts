@@ -137,6 +137,12 @@ describe('Candy Page 核心页面与交互测试', () => {
     await motionBtn.trigger('click')
     expect(motionBtn.text()).toContain('赛博脉冲')
 
+    // 点击重播动效按钮应重新激活动效开状态
+    await motionBtn.trigger('click')
+    expect(motionBtn.text()).toContain('动效关')
+    await wrapper.find('[data-testid="template-motion-replay"]').trigger('click')
+    expect(motionBtn.text()).toContain('赛博脉冲')
+
     // 切换预览画布日夜模式
     const themeBtn = wrapper.find('[data-testid="template-theme-toggle"]')
     expect(themeBtn.text()).toContain('日间')

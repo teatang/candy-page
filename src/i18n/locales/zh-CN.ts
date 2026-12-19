@@ -121,6 +121,7 @@ export default {
     motionOn: '动效开',
     motionOff: '动效关',
     motionTooltip: '切换当前模版风格动效（{name}）',
+    motionReplay: '重播动效',
     singlePageHint: '单页长卷模式 · 仅 1 个主路由页面，所有展示板块从上而下依次排列',
     promptPanelTitle: 'AI 复刻提示词',
     promptPanelSubtitle: '复制下方提示词到 AI 工具，即可生成同款视觉风格与布局',

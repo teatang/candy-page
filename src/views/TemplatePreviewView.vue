@@ -14,6 +14,7 @@ import {
   Palette,
   PanelRightClose,
   PanelRightOpen,
+  RotateCcw,
   Smartphone,
   Sparkles,
   Sun,
@@ -66,6 +67,11 @@ watch(
 
 // 当前模版专属动效风格配置与开关
 const motionEnabled = ref(true)
+const motionReplayTick = ref(0)
+const replayTemplateMotion = () => {
+  motionEnabled.value = true
+  motionReplayTick.value += 1
+}
 const motionProfile = computed(() =>
   template.value ? getTemplateMotionProfile(template.value.id) : 'aura',
 )
@@ -239,23 +245,36 @@ const handleCopyHex = async (hex: string) => {
             </span>
           </Button>
 
-          <!-- 模版专属动效开关与风格徽章 -->
-          <Button
-            variant="outline"
-            size="sm"
-            @click="motionEnabled = !motionEnabled"
-            class="rounded-xl gap-1.5"
-            :title="t('preview.motionTooltip', { name: motionMeta.label[langKey] })"
-            data-testid="template-motion-toggle"
-          >
-            <Zap
-              class="h-3.5 w-3.5 transition-colors"
-              :class="motionEnabled ? 'text-primary' : 'text-muted-foreground'"
-            />
-            <span class="text-xs">
-              {{ motionEnabled ? motionMeta.label[langKey] : t('preview.motionOff') }}
-            </span>
-          </Button>
+          <!-- 模版专属动效开关与重播控制 -->
+          <div class="inline-flex items-center rounded-xl border border-border bg-muted/40 p-0.5 gap-0.5">
+            <Button
+              variant="ghost"
+              size="sm"
+              @click="motionEnabled = !motionEnabled"
+              class="rounded-lg h-7 px-2.5 gap-1.5"
+              :title="t('preview.motionTooltip', { name: motionMeta.label[langKey] })"
+              data-testid="template-motion-toggle"
+            >
+              <Zap
+                class="h-3.5 w-3.5 transition-colors"
+                :class="motionEnabled ? 'text-primary' : 'text-muted-foreground'"
+              />
+              <span class="text-xs">
+                {{ motionEnabled ? motionMeta.label[langKey] : t('preview.motionOff') }}
+              </span>
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              @click="replayTemplateMotion"
+              class="rounded-lg h-7 px-2 text-xs gap-1 text-muted-foreground hover:text-foreground"
+              :title="t('preview.motionReplay')"
+              data-testid="template-motion-replay"
+            >
+              <RotateCcw class="h-3 w-3" />
+              <span class="hidden sm:inline">{{ t('preview.motionReplay') }}</span>
+            </Button>
+          </div>
 
           <!-- 收藏 -->
           <Button
@@ -376,6 +395,7 @@ const handleCopyHex = async (hex: string) => {
                 :template-id="template.id"
                 :active-page="activeSubPage"
                 :enabled="motionEnabled"
+                :replay-tick="motionReplayTick"
               >
                 <component
                   :is="template.component"
