@@ -18,7 +18,7 @@ export default {
     toggleLang: '切换为中文',
   },
   hero: {
-    badge: '60 Curated Multi-Page Templates · Day/Night & i18n Ready',
+    badge: '80 Curated Stylistic Templates · Day/Night & i18n Ready',
     titleLine1: 'Pick your next web aesthetic',
     titleHighlight: 'like choosing artisan candy',
     subtitle:
@@ -53,6 +53,7 @@ export default {
       editorial: 'Editorial & Blog',
       dashboard: 'Dashboard',
       creative: 'Creative Lab',
+      'one-page': 'One-Page Scroll',
     },
     industries: {
       all: 'All Industries',
@@ -85,6 +86,7 @@ export default {
     favorite: 'Save Template',
     favorited: 'Saved',
     pagesCount: '{count} Pages',
+    singlePageBadge: 'One-Page',
     promptCopied: 'Copied AI prompt for "{name}"!',
   },
   workflow: {
@@ -93,7 +95,7 @@ export default {
     steps: [
       {
         title: '1. Filter by Type & Industry',
-        desc: 'Browse 60 distinct aesthetic systems tailored to real-world SaaS, retail, editorial, and creative domains.',
+        desc: 'Browse 80 distinct aesthetic systems (both multi-page and single-route scroll) tailored to real-world domains.',
       },
       {
         title: '2. Preview Live & Toggle Modes',
@@ -119,6 +121,7 @@ export default {
     motionOn: 'Motion On',
     motionOff: 'Motion Off',
     motionTooltip: 'Toggle template motion choreography ({name})',
+    singlePageHint: 'Single-Route One-Page Scroll · All sections display sequentially from top to bottom',
     promptPanelTitle: 'AI Replication Prompt',
     promptPanelSubtitle: 'Copy this prompt into any AI coding assistant to recreate this exact style',
     copyPromptBtn: 'Copy Full Prompt',

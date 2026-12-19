@@ -130,6 +130,28 @@ const TEMPLATE_MOTION_MAP: Record<string, TemplateMotionProfile> = {
   'fitness-club': 'groove',
   'marathon-event': 'groove',
   'retro-pixel-edu': 'groove',
+
+  // 单页长卷分类（第 61–80 套）专属动效映射
+  'onepage-coffee-roastery': 'luxury',
+  'onepage-indie-app': 'aura',
+  'onepage-music-festival': 'groove',
+  'onepage-ceramic-studio': 'luxury',
+  'onepage-ai-hardware': 'cyber',
+  'onepage-bookstore-cafe': 'luxury',
+  'onepage-cycling-club': 'swiss',
+  'onepage-saas-waitlist': 'cyber',
+  'onepage-wedding-invite': 'luxury',
+  'onepage-vegan-ramen': 'groove',
+  'onepage-creative-director': 'swiss',
+  'onepage-podcast-show': 'aura',
+  'onepage-dental-clinic': 'aura',
+  'onepage-classic-watch': 'luxury',
+  'onepage-hackathon': 'cyber',
+  'onepage-boutique-hotel': 'luxury',
+  'onepage-ev-scooter': 'swiss',
+  'onepage-design-system': 'terminal',
+  'onepage-fullstack-scroll': 'terminal',
+  'onepage-nonprofit-ocean': 'aura',
 }
 
 /**

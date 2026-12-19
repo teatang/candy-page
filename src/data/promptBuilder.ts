@@ -19,8 +19,34 @@ export function buildDetailedPrompt(template: WebTemplate): BilingualText {
   const defaultThemeZh = template.recommendedTheme === 'dark' ? '夜间深色模式（同时完美适配日间浅色模式）' : '日间浅色模式（同时完美适配夜间深色模式）'
   const defaultThemeEn = template.recommendedTheme === 'dark' ? 'Dark Mode by default (with full Light Mode parity)' : 'Light Mode by default (with full Dark Mode parity)'
 
+  const isSinglePage = template.category === 'one-page' || template.pages.length <= 1
+
+  const archSectionZh = isSinglePage
+    ? [
+        `【三、单页长卷纵向架构（仅 1 个主路由页面：${pagesZh}）】`,
+        `- 页面形态：单页从上而下依次展示全部内容（无多子页面路由跳转），所有核心板块按叙事节奏纵向排列，顶部可附带页内锚点快速定位。`,
+        `- 滚动节奏：建议拆分为 5～6 个视觉层次分明的纵向区块（首屏 Hero -> 核心故事/指标 -> 产品或互动演示 -> 规格/流程对比 -> 用户评价或 FAQ -> CTA 行动与页脚）。`,
+      ]
+    : [
+        `【三、多页面架构与导航规范（共 ${template.pages.length} 个子网页）】`,
+        `- 内置可浏览子页面：${pagesZh}`,
+        `- 导航实现：顶部导航栏需包含品牌标识与上述 ${template.pages.length} 个子页面的切换按钮（支持外部受控属性 \`activePage\` 与内部点击切换同步）；窄屏（<768px）下自动折叠为抽屉菜单或紧凑换行胶囊，确保无横向溢出。`,
+      ]
+
+  const archSectionEn = isSinglePage
+    ? [
+        `[3. Single-Route Vertical Scroll Architecture (1 Main Page: ${pagesEn})]`,
+        `- Page Structure: Strictly a single-route one-page layout with zero multi-page tab switching—all sections flow vertically from top to bottom with optional smooth in-page anchor links.`,
+        `- Section Cadence: Organize 5–6 sequential bands (Hero -> Story/Metrics -> Interactive Showcase -> Comparison/Schedule -> Testimonials/FAQ -> Final CTA & Footer).`,
+      ]
+    : [
+        `[3. Multi-Page Architecture (${template.pages.length} Browsable Pages)]`,
+        `- Sub-Pages to Implement: ${pagesEn}`,
+        `- Navigation Spec: Top header must feature the brand mark and interactive page tabs for all ${template.pages.length} sub-pages (supporting controlled \`activePage\` prop sync), gracefully wrapping or collapsing into a mobile menu on narrow screens without horizontal overflow.`,
+      ]
+
   const zh = [
-    `请使用 Vue 3 (<script setup lang="ts">)、TypeScript 与 Tailwind CSS v4，为我完整复刻一套「${template.name.zh}（${template.styleName.zh}）」风格的高质感多页面网站。`,
+    `请使用 Vue 3 (<script setup lang="ts">)、TypeScript 与 Tailwind CSS v4，为我完整复刻一套「${template.name.zh}（${template.styleName.zh}）」风格的高质感${isSinglePage ? '单页长卷' : '多页面'}网站。`,
     '',
     `【一、定位与核心视觉系统】`,
     `- 风格流派：${template.styleName.zh}（关键词：${tagsZh}）`,
@@ -32,9 +58,7 @@ export function buildDetailedPrompt(template: WebTemplate): BilingualText {
     `- 排版与字体层级：${template.prompt.typography.zh}`,
     `- 动效与微交互规范：${template.prompt.motionAndEffects.zh}`,
     '',
-    `【三、多页面架构与导航规范（共 ${template.pages.length} 个子网页）】`,
-    `- 内置可浏览子页面：${pagesZh}`,
-    `- 导航实现：顶部导航栏需包含品牌标识与上述 ${template.pages.length} 个子页面的切换按钮（支持外部受控属性 \`activePage\` 与内部点击切换同步）；窄屏（<768px）下自动折叠为抽屉菜单或紧凑换行胶囊，确保无横向溢出。`,
+    ...archSectionZh,
     '',
     `【四、页面结构与复刻细节蓝图】`,
     template.prompt.fullPrompt.zh,
@@ -45,7 +69,7 @@ export function buildDetailedPrompt(template: WebTemplate): BilingualText {
   ].join('\n')
 
   const en = [
-    `Build a complete, high-craft multi-page website replicating the "${template.name.en} (${template.styleName.en})" aesthetic using Vue 3 (<script setup lang="ts">), TypeScript, and Tailwind CSS v4.`,
+    `Build a complete, high-craft ${isSinglePage ? 'single-route scrolling' : 'multi-page'} website replicating the "${template.name.en} (${template.styleName.en})" aesthetic using Vue 3 (<script setup lang="ts">), TypeScript, and Tailwind CSS v4.`,
     '',
     `[1. Visual Identity & Exact Color Tokens]`,
     `- Aesthetic Movement: ${template.styleName.en} (Keywords: ${tagsEn})`,
@@ -57,9 +81,7 @@ export function buildDetailedPrompt(template: WebTemplate): BilingualText {
     `- Typography Hierarchy: ${template.prompt.typography.en}`,
     `- Motion & Micro-Interactions: ${template.prompt.motionAndEffects.en}`,
     '',
-    `[3. Multi-Page Architecture (${template.pages.length} Browsable Pages)]`,
-    `- Sub-Pages to Implement: ${pagesEn}`,
-    `- Navigation Spec: Top header must feature the brand mark and interactive page tabs for all ${template.pages.length} sub-pages (supporting controlled \`activePage\` prop sync), gracefully wrapping or collapsing into a mobile menu on narrow screens without horizontal overflow.`,
+    ...archSectionEn,
     '',
     `[4. Layout Blueprint & Interactive Feature Details]`,
     template.prompt.fullPrompt.en,

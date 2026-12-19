@@ -12,6 +12,7 @@ export type TemplateCategory =
   | 'editorial'
   | 'dashboard'
   | 'creative'
+  | 'one-page'
 
 /**
  * 网页模版适用行业枚举

@@ -18,7 +18,7 @@ export default {
     toggleLang: 'Switch to English',
   },
   hero: {
-    badge: '60 套原创多页面模版 · 支持日夜模式 & 双语',
+    badge: '80 套原创多样式模版 · 支持日夜模式 & 双语',
     titleLine1: '像挑选糖果一样，',
     titleHighlight: '挑选你的下一套网页灵感',
     subtitle:
@@ -53,6 +53,7 @@ export default {
       editorial: '杂志资讯',
       dashboard: '数据看板',
       creative: '创意实验',
+      'one-page': '单页长卷',
     },
     industries: {
       all: '全部行业',
@@ -85,6 +86,7 @@ export default {
     favorite: '收藏模版',
     favorited: '已收藏',
     pagesCount: '{count} 个网页',
+    singlePageBadge: '单页长卷',
     promptCopied: '已复制「{name}」的 AI 提示词！',
   },
   workflow: {
@@ -93,7 +95,7 @@ export default {
     steps: [
       {
         title: '1. 筛选心仪风格与行业',
-        desc: '在 60 套差异化设计流派中，按产品类型与所在行业快速锁定最契合的视觉基调。',
+        desc: '在 80 套差异化设计流派（含单页长卷与多页应用）中，按产品类型与所在行业快速锁定视觉基调。',
       },
       {
         title: '2. 实时交互与日夜预览',
@@ -119,6 +121,7 @@ export default {
     motionOn: '动效开',
     motionOff: '动效关',
     motionTooltip: '切换当前模版风格动效（{name}）',
+    singlePageHint: '单页长卷模式 · 仅 1 个主路由页面，所有展示板块从上而下依次排列',
     promptPanelTitle: 'AI 复刻提示词',
     promptPanelSubtitle: '复制下方提示词到 AI 工具，即可生成同款视觉风格与布局',
     copyPromptBtn: '复制完整提示词',

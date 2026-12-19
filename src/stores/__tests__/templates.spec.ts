@@ -13,12 +13,12 @@ describe('useTemplateStore', () => {
     setActivePinia(createPinia())
   })
 
-  it('包含正好 60 套不同风格的模版，且每套模版具备完整双语提示词与色板', () => {
+  it('包含正好 80 套不同风格的模版，且每套模版具备完整双语提示词与色板', () => {
     const store = useTemplateStore()
-    expect(store.templates).toHaveLength(60)
+    expect(store.templates).toHaveLength(80)
 
     const ids = new Set(store.templates.map((t) => t.id))
-    expect(ids.size).toBe(60)
+    expect(ids.size).toBe(80)
 
     for (const tpl of store.templates) {
       expect(tpl.name.zh.length).toBeGreaterThan(0)
@@ -45,7 +45,14 @@ describe('useTemplateStore', () => {
 
   it('支持按网页分类和适用行业组合筛选模版', () => {
     const store = useTemplateStore()
-    expect(store.filteredTemplates).toHaveLength(60)
+    expect(store.filteredTemplates).toHaveLength(80)
+
+    // 按新分类筛选「单页长卷 (one-page)」应包含 20 套单路由模版
+    store.selectedCategory = 'one-page'
+    expect(store.filteredTemplates).toHaveLength(20)
+    for (const onePageTpl of store.filteredTemplates) {
+      expect(onePageTpl.pages).toHaveLength(1)
+    }
 
     // 按分类筛选电商类模版
     store.selectedCategory = 'ecommerce'
@@ -70,7 +77,7 @@ describe('useTemplateStore', () => {
       'sushi-omakase',
     ])
 
-    // 筛选求职简历行业应包含 11 套求职自我介绍模版
+    // 筛选求职简历行业应包含 12 套求职自我介绍模版（含单页长卷简历）
     store.resetFilters()
     store.selectedIndustry = 'career'
     expect(store.filteredTemplates.map((t) => t.id)).toEqual([
@@ -85,17 +92,18 @@ describe('useTemplateStore', () => {
       'resume-git-profile',
       'resume-neovim-buffer',
       'resume-openapi-swagger',
+      'onepage-fullstack-scroll',
     ])
 
     // 重置筛选条件
     store.resetFilters()
-    expect(store.filteredTemplates).toHaveLength(60)
+    expect(store.filteredTemplates).toHaveLength(80)
   })
 
   it('支持每页 9 个模版的分页计算与筛选自动回到第 1 页', async () => {
     const store = useTemplateStore()
     expect(store.pageSize).toBe(9)
-    expect(store.totalPages).toBe(7)
+    expect(store.totalPages).toBe(9)
     expect(store.currentPage).toBe(1)
     expect(store.paginatedTemplates).toHaveLength(9)
 
@@ -103,12 +111,12 @@ describe('useTemplateStore', () => {
     expect(store.currentPage).toBe(2)
     expect(store.paginatedTemplates).toHaveLength(9)
 
-    store.setPage(7)
-    expect(store.currentPage).toBe(7)
-    expect(store.paginatedTemplates).toHaveLength(6)
+    store.setPage(9)
+    expect(store.currentPage).toBe(9)
+    expect(store.paginatedTemplates).toHaveLength(8)
 
     store.prevPage()
-    expect(store.currentPage).toBe(6)
+    expect(store.currentPage).toBe(8)
 
     // 切换分类后应自动重置回第 1 页
     store.selectedCategory = 'ecommerce'
@@ -151,13 +159,13 @@ describe('useTemplateStore', () => {
     expect(target?.name.en).toBe('Glassmorphism Bento Engine')
 
     const { prev, next } = store.getAdjacentTemplates('cyber-neon')
-    expect(prev?.id).toBe('resume-openapi-swagger')
+    expect(prev?.id).toBe('onepage-nonprofit-ocean')
     expect(next?.id).toBe('swiss-bauhaus')
 
     expect(store.getTemplateById('non-existent')).toBeUndefined()
   })
 
-  it('全部 60 套模版均显式映射到有效的风格动效预设', () => {
+  it('全部 80 套模版均显式映射到有效的风格动效预设', () => {
     const store = useTemplateStore()
     const validProfiles = new Set(Object.keys(MOTION_PROFILE_META))
     expect(validProfiles.size).toBe(6)

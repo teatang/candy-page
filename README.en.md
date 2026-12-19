@@ -25,16 +25,16 @@
 ## 🚀 Key Features
 
 - **Animated Candy Hero**: Interactive mouse-tracking radial spotlight, drifting pastel/neon aura orbs, floating live component deck, and smooth `<TransitionGroup>` filtering.
-- **60 Distinct Multi-Page Interactive Templates**: Each template includes **4 browsable sub-pages** (240 interactive pages total, covering SaaS, AI, E-Commerce, Full-Stack & Software Engineer Resumes, Aerospace, Legal, Sports, and more) powered by Tailwind CSS v4 container queries (`@container`) for true responsive layouts across **PC Desktop, Tablet (768px), and Mobile (390px)**.
-- **6 Style-Matched Motion Systems**: All 60 templates are paired with tailored GPU-accelerated entrance and micro-interaction choreography (`cyber`, `swiss`, `aura`, `luxury`, `terminal`, and `groove`), complete with a live motion toggle in the preview toolbar and `prefers-reduced-motion` accessibility support.
-- **Engineering-Grade AI Replication Prompts**: Every template includes a 5-section structured prompt covering exact Hex tokens, typography rules, motion specs, 4-page navigation layout, and `@container` responsive + Day/Night + i18n requirements for accurate one-click replication.
-- **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category, industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
-- **Day/Night Mode + Bilingual i18n**: Both the main platform and all 60 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
+- **80 Curated Multi-Style Interactive Templates**: Includes **60 multi-page templates** (4 browsable sub-pages each) and **20 "One-Page Scroll (`one-page`)" templates** (each strictly a single route flowing vertically top-to-bottom—260 total interactive pages) powered by Tailwind CSS v4 container queries (`@container`) across **PC Desktop, Tablet (768px), and Mobile (390px)**.
+- **6 Style-Matched Motion Systems**: All 80 templates are paired with tailored GPU-accelerated entrance and micro-interaction choreography (`cyber`, `swiss`, `aura`, `luxury`, `terminal`, and `groove`), complete with a live motion toggle in the preview toolbar and `prefers-reduced-motion` accessibility support.
+- **Engineering-Grade AI Replication Prompts**: Every template includes a 5-section structured prompt covering exact Hex tokens, typography rules, motion specs, multi-page or single-route vertical cadence, and `@container` responsive + Day/Night + i18n requirements for accurate one-click replication.
+- **Multi-Dimensional Filtering, Pagination & Favorites**: Filter by category (including One-Page Scroll), industry (including Career & Resume), or bilingual keywords, browse with **9-per-page gallery pagination**, and bookmark favorites in `localStorage`.
+- **Day/Night Mode + Bilingual i18n**: Both the main platform and all 80 live templates adapt instantaneously between **Day / Night** themes and **Chinese (`zh-CN`) / English (`en-US`)**.
 - **Modern Engineering Stack**: Built with Vue 3, TypeScript, Vue Router, Pinia, Tailwind CSS v4, shadcn-vue (`reka-ui`), and Vitest unit tests.
 
 ---
 
-## 🎨 60 Curated Template Styles
+## 🎨 80 Curated Template Styles
 
 | # | Template | Design Style | Category | Industry |
 | :-: | :--- | :--- | :--- | :--- |
@@ -98,6 +98,26 @@
 | 58 | **Git Heatmap Full-Stack CV** (`resume-git-profile`) | Git Profile & Heatmap | Portfolio | Career & Resume |
 | 59 | **Neovim Split-Pane Full-Stack CV** (`resume-neovim-buffer`) | Neovim LazyVim Buffer | Portfolio | Career & Resume |
 | 60 | **OpenAPI 3.1 Full-Stack CV** (`resume-openapi-swagger`) | OpenAPI / Swagger Spec | Portfolio | Career & Resume |
+| 61 | **Roast & Pour Single-Origin Scroll** (`onepage-coffee-roastery`) | One-Page Roastery Narrative | One-Page Scroll | Food & Bakery |
+| 62 | **Flowlist macOS One-Page Launch** (`onepage-indie-app`) | One-Page Native App Launch | One-Page Scroll | Developer Tools |
+| 63 | **Solstice Sunset Music Festival** (`onepage-music-festival`) | One-Page Festival Poster | One-Page Scroll | Digital Media |
+| 64 | **Tsuchi Stoneware Ceramic Scroll** (`onepage-ceramic-studio`) | One-Page Wabi-Sabi Scroll | One-Page Scroll | Design & Art |
+| 65 | **EchoPin Wearable AI Scroll** (`onepage-ai-hardware`) | One-Page Titanium Hardware | One-Page Scroll | AI & Tech |
+| 66 | **Midnight Folio Indie Bookstore** (`onepage-bookstore-cafe`) | One-Page Literary Folio | One-Page Scroll | Education |
+| 67 | **Veloce Alpine Cycling Scroll** (`onepage-cycling-club`) | One-Page Cycling Collective | One-Page Scroll | Sports & Fitness |
+| 68 | **VoltEdge Serverless Postgres** (`onepage-saas-waitlist`) | One-Page Edge Cloud Launch | One-Page Scroll | AI & Tech |
+| 69 | **Claire & Julian Estate Wedding** (`onepage-wedding-invite`) | One-Page Estate Invitation | One-Page Scroll | Fashion & Luxury |
+| 70 | **KuroMiso Midnight Ramen Scroll** (`onepage-vegan-ramen`) | One-Page Late-Night Yatai | One-Page Scroll | Food & Bakery |
+| 71 | **Sora Takahashi Director Monograph** (`onepage-creative-director`) | One-Page Gallery Monograph | One-Page Scroll | Design & Art |
+| 72 | **Pixel & Latency Podcast Page** (`onepage-podcast-show`) | One-Page Audio Broadcast | One-Page Scroll | Digital Media |
+| 73 | **NordicSmile Digital Dental Scroll** (`onepage-dental-clinic`) | One-Page Clinical Calm | One-Page Scroll | Health & Wellness |
+| 74 | **Vallee 1924 Centennial Scroll** (`onepage-classic-watch`) | One-Page Haute Horlogerie | One-Page Scroll | Fashion & Luxury |
+| 75 | **HackOrbit 48H Open Hackathon** (`onepage-hackathon`) | One-Page Cyber Hackathon | One-Page Scroll | Gaming & Pop |
+| 76 | **Vík Basalt Thermal Sanctuary** (`onepage-boutique-hotel`) | One-Page Geothermal Retreat | One-Page Scroll | Travel & Resort |
+| 77 | **Kinetik Urban Carbon Scooter** (`onepage-ev-scooter`) | One-Page Carbon Mobility | One-Page Scroll | Automotive & EV |
+| 78 | **PrismUI Zero-Runtime Release** (`onepage-design-system`) | One-Page Design Tokens | One-Page Scroll | Developer Tools |
+| 79 | **HaoChen Full-Stack One-Pager CV** (`onepage-fullstack-scroll`) | One-Page Engineer CV Scroll | One-Page Scroll | Career & Resume |
+| 80 | **CoralArk Marine Restoration** (`onepage-nonprofit-ocean`) | One-Page Ocean Impact | One-Page Scroll | Architecture |
 
 ---
 

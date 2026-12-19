@@ -340,8 +340,11 @@ const handleCopyHex = async (hex: string) => {
               </span>
             </div>
 
-            <!-- 模版多页面快捷标签栏（与模版内部导航双向同步） -->
-            <div class="flex flex-wrap items-center gap-1.5 border-b border-border/60 bg-muted/35 px-3 sm:px-4 py-2">
+            <!-- 模版多页面快捷标签栏（单页长卷模式展示单一路由纵向提示条） -->
+            <div
+              v-if="template.pages.length > 1"
+              class="flex flex-wrap items-center gap-1.5 border-b border-border/60 bg-muted/35 px-3 sm:px-4 py-2"
+            >
               <button
                 v-for="sub in template.pages"
                 :key="sub.id"
@@ -357,6 +360,14 @@ const handleCopyHex = async (hex: string) => {
               >
                 {{ sub.label[langKey] }}
               </button>
+            </div>
+            <div
+              v-else
+              class="flex items-center gap-2 border-b border-border/60 bg-muted/35 px-3 sm:px-4 py-2 text-xs text-muted-foreground"
+              data-testid="single-page-banner"
+            >
+              <span class="h-2 w-2 rounded-full bg-primary shrink-0" />
+              <span>{{ t('preview.singlePageHint') }}</span>
             </div>
 
             <!-- 真实交互模版挂载点（注入风格化动效舞台容器） -->

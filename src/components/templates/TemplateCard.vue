@@ -105,7 +105,11 @@ const langKey = computed(() => (appStore.isZh ? 'zh' : 'en'))
           {{ t(`filter.industries.${template.industry}`) }}
         </Badge>
         <Badge variant="outline" class="text-[11px] border-primary/30 text-primary">
-          {{ t('card.pagesCount', { count: template.pages.length }) }}
+          {{
+            template.pages.length <= 1
+              ? t('card.singlePageBadge')
+              : t('card.pagesCount', { count: template.pages.length })
+          }}
         </Badge>
       </div>
 

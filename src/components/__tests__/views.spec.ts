@@ -70,18 +70,24 @@ describe('Candy Page 核心页面与交互测试', () => {
       },
     })
 
-    expect(wrapper.text()).toContain('共找到 60 套模版')
-    expect(wrapper.text()).toContain('第 1 / 7 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('共找到 80 套模版')
+    expect(wrapper.text()).toContain('第 1 / 9 页 · 每页 9 套')
 
-    // 点击第 7 页展示最后 6 套软件工程师求职模版
-    await wrapper.find('[data-testid="page-btn-7"]').trigger('click')
-    expect(wrapper.text()).toContain('第 7 / 7 页 · 每页 9 套')
-    expect(wrapper.text()).toContain('Neovim 分屏极客全栈简历')
-    expect(wrapper.text()).toContain('API 文档规范极客全栈简历')
+    // 点击第 9 页展示最后 8 套单页长卷模版
+    await wrapper.find('[data-testid="page-btn-9"]').trigger('click')
+    expect(wrapper.text()).toContain('第 9 / 9 页 · 每页 9 套')
+    expect(wrapper.text()).toContain('单页・全栈架构师一页式长卷简历')
+    expect(wrapper.text()).toContain('单页・深海珊瑚礁生态修复计划')
 
-    // 点击求职简历行业筛选（共 11 套，自动分页为 2 页）
+    // 点击「单页长卷」分类筛选（共 20 套，分页为 3 页）
+    await wrapper.find('[data-testid="category-pill-one-page"]').trigger('click')
+    expect(wrapper.text()).toContain('共找到 20 套模版')
+    expect(wrapper.text()).toContain('第 1 / 3 页 · 每页 9 套')
+
+    // 点击求职简历行业筛选（恢复分类全部后共 12 套，自动分页为 2 页）
+    await wrapper.find('[data-testid="category-pill-all"]').trigger('click')
     await wrapper.find('[data-testid="industry-pill-career"]').trigger('click')
-    expect(wrapper.text()).toContain('共找到 11 套模版')
+    expect(wrapper.text()).toContain('共找到 12 套模版')
     expect(wrapper.text()).toContain('第 1 / 2 页 · 每页 9 套')
 
     // 重置后点击电商分类胶囊
@@ -175,6 +181,24 @@ describe('Candy Page 核心页面与交互测试', () => {
     expect(stage.classes()).toContain('candy-template-stage')
     expect(stage.classes()).toContain('is-animating')
     expect(wrapper.text()).toContain('Swiss Content')
+  })
+
+  it('TemplatePreviewView 预览单页长卷模版时显示单路由提示条而非多页签栏', async () => {
+    const router = createTestRouter()
+    await router.push('/template/onepage-coffee-roastery')
+    await router.isReady()
+
+    const wrapper = mount(TemplatePreviewView, {
+      props: { id: 'onepage-coffee-roastery' },
+      global: {
+        plugins: [i18n, router],
+      },
+    })
+
+    expect(wrapper.find('[data-testid="single-page-banner"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="subpage-tab-main"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('当季微批次产区直采')
+    expect(wrapper.text()).toContain('在线 V60 手冲水粉比计算器')
   })
 
   it('TemplatePreviewView 在访问不存在的模版 ID 时展示友好提示', async () => {

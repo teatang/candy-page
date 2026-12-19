@@ -12,11 +12,12 @@ import WarmArtisanTemplate from '@/templates/WarmArtisanTemplate.vue'
 import SpatialArchTemplate from '@/templates/SpatialArchTemplate.vue'
 import { EXTRA_TEMPLATES } from '@/data/extraTemplates'
 import { EXTRA_TEMPLATES_PART2 } from '@/data/extraTemplatesPart2'
+import { ONE_PAGE_TEMPLATES } from '@/data/onePageTemplates'
 import { enrichTemplatesPrompts } from '@/data/promptBuilder'
 
 /**
  * 糖果网页 (Candy Page) 核心模版注册表
- * 包含 60 套不同设计流派、跨行业的网页模版及其完整双语 AI 复刻提示词
+ * 包含 80 套不同设计流派、跨行业及单页长卷网页模版及其完整双语 AI 复刻提示词
  */
 const BASE_TEMPLATES: WebTemplate[] = [
   {
@@ -567,4 +568,5 @@ export const TEMPLATES_CATALOG: WebTemplate[] = enrichTemplatesPrompts([
   ...BASE_TEMPLATES,
   ...EXTRA_TEMPLATES,
   ...EXTRA_TEMPLATES_PART2,
+  ...ONE_PAGE_TEMPLATES,
 ])
